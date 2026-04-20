@@ -1,70 +1,146 @@
 'use client';
 
 import React, { useState } from 'react';
-import { GraduationCap, School, ArrowRight, BookOpen, Users, Compass } from 'lucide-react';
+import { 
+  GraduationCap, 
+  School, 
+  ArrowRight, 
+  BookOpen, 
+  Users, 
+  Compass, 
+  LayoutDashboard, 
+  MessageSquare, 
+  Bell,
+  Settings,
+  ChevronRight,
+  Target
+} from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from '@/components/ui/card';
+import { Badge } from '@/components/ui/badge';
 
 export default function Page() {
   const [view, setView] = useState<'select' | 'undergrad'>('select');
 
+  // --- Undergraduate Workspace Interface ---
   if (view === 'undergrad') {
     return (
-      <main className="min-h-screen bg-slate-50 p-6 md:p-12">
-        <div className="max-w-6xl mx-auto space-y-8 animate-in fade-in slide-in-from-bottom-4 duration-500">
-          <div className="flex items-center justify-between">
-            <div>
-              <h1 className="text-3xl font-bold text-slate-900">Undergraduate Workspace</h1>
-              <p className="text-slate-500">Accelerate your military career while finishing your degree.</p>
+      <main className="min-h-screen bg-slate-50 flex">
+        {/* Sidebar */}
+        <aside className="w-64 bg-slate-900 text-white hidden md:flex flex-col p-6 space-y-8">
+          <div className="flex items-center gap-3">
+            <div className="w-8 h-8 bg-accent rounded flex items-center justify-center">
+              <School className="w-5 h-5 text-white" />
             </div>
-            <Button variant="outline" onClick={() => setView('select')}>Back to Selection</Button>
+            <span className="font-bold text-xl tracking-tight">ARMY AI</span>
           </div>
+          
+          <nav className="flex-grow space-y-1">
+            <Button variant="ghost" className="w-full justify-start gap-3 bg-white/10 text-white">
+              <LayoutDashboard className="w-4 h-4" /> Dashboard
+            </Button>
+            <Button variant="ghost" className="w-full justify-start gap-3 text-slate-400 hover:text-white hover:bg-white/5">
+              <BookOpen className="w-4 h-4" /> Study Tracks
+            </Button>
+            <Button variant="ghost" className="w-full justify-start gap-3 text-slate-400 hover:text-white hover:bg-white/5">
+              <Target className="w-4 h-4" /> Goals
+            </Button>
+            <Button variant="ghost" className="w-full justify-start gap-3 text-slate-400 hover:text-white hover:bg-white/5">
+              <Users className="w-4 h-4" /> Community
+            </Button>
+            <Button variant="ghost" className="w-full justify-start gap-3 text-slate-400 hover:text-white hover:bg-white/5">
+              <MessageSquare className="w-4 h-4" /> Support
+            </Button>
+          </nav>
 
-          <div className="grid md:grid-cols-3 gap-6">
-            <Card className="hover:shadow-md transition-shadow cursor-pointer border-l-4 border-l-primary">
-              <CardHeader>
-                <div className="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center mb-2">
-                  <BookOpen className="w-5 h-5 text-primary" />
-                </div>
-                <CardTitle className="text-lg">Study Tracks</CardTitle>
-                <CardDescription>Military-aligned academic pathways and courses.</CardDescription>
-              </CardHeader>
-              <CardContent>
-                <p className="text-sm text-slate-500">Explore modules designed to bridge the gap between academia and tactical leadership.</p>
-              </CardContent>
-            </Card>
+          <div className="pt-6 border-t border-slate-800">
+            <Button variant="ghost" className="w-full justify-start gap-3 text-slate-400 hover:text-white" onClick={() => setView('select')}>
+              <Settings className="w-4 h-4" /> Back to Selection
+            </Button>
+          </div>
+        </aside>
 
-            <Card className="hover:shadow-md transition-shadow cursor-pointer border-l-4 border-l-accent">
-              <CardHeader>
-                <div className="w-10 h-10 rounded-full bg-accent/10 flex items-center justify-center mb-2">
-                  <Compass className="w-5 h-5 text-accent" />
-                </div>
-                <CardTitle className="text-lg">Career Compass</CardTitle>
-                <CardDescription>Find roles matching your specific major.</CardDescription>
-              </CardHeader>
-              <CardContent>
-                <p className="text-sm text-slate-500">Our AI maps your degree progress to specialized military MOS categories.</p>
-              </CardContent>
-            </Card>
+        {/* Main Content */}
+        <div className="flex-1 overflow-y-auto">
+          <header className="h-16 border-b bg-white flex items-center justify-between px-8 sticky top-0 z-10">
+            <h1 className="font-semibold text-slate-800">Undergraduate Portal</h1>
+            <div className="flex items-center gap-4">
+              <Button variant="ghost" size="icon" className="relative">
+                <Bell className="w-5 h-5" />
+                <span className="absolute top-2 right-2 w-2 h-2 bg-accent rounded-full border-2 border-white" />
+              </Button>
+              <div className="w-8 h-8 rounded-full bg-slate-200 border border-slate-300" />
+            </div>
+          </header>
 
-            <Card className="hover:shadow-md transition-shadow cursor-pointer border-l-4 border-l-primary">
-              <CardHeader>
-                <div className="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center mb-2">
-                  <Users className="w-5 h-5 text-primary" />
-                </div>
-                <CardTitle className="text-lg">Peer Network</CardTitle>
-                <CardDescription>Connect with other student soldiers.</CardDescription>
-              </CardHeader>
-              <CardContent>
-                <p className="text-sm text-slate-500">Join a community of thousands pursuing military excellence during their studies.</p>
-              </CardContent>
-            </Card>
+          <div className="p-8 max-w-6xl mx-auto space-y-8 animate-in fade-in slide-in-from-bottom-4 duration-500">
+            <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
+              <div>
+                <h2 className="text-3xl font-bold text-slate-900">Welcome back, Cadet</h2>
+                <p className="text-slate-500">Here is your current academic and military progress.</p>
+              </div>
+              <div className="flex gap-2">
+                <Badge variant="outline" className="px-3 py-1">GPA: 3.8</Badge>
+                <Badge variant="outline" className="px-3 py-1">PT Score: 285</Badge>
+              </div>
+            </div>
+
+            <div className="grid md:grid-cols-3 gap-6">
+              <Card className="hover:shadow-lg transition-all cursor-pointer group border-none shadow-sm ring-1 ring-slate-200">
+                <CardHeader>
+                  <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center mb-2 group-hover:bg-primary group-hover:text-white transition-colors text-primary">
+                    <BookOpen className="w-6 h-6" />
+                  </div>
+                  <CardTitle className="text-xl">Academic Tracks</CardTitle>
+                  <CardDescription>Military-aligned coursework.</CardDescription>
+                </CardHeader>
+                <CardContent className="space-y-4">
+                  <p className="text-sm text-slate-600">Complete modules designed to bridge the gap between your major and leadership.</p>
+                  <div className="flex items-center text-xs font-semibold text-primary group-hover:gap-2 transition-all">
+                    RESUME TRAINING <ChevronRight className="w-3 h-3" />
+                  </div>
+                </CardContent>
+              </Card>
+
+              <Card className="hover:shadow-lg transition-all cursor-pointer group border-none shadow-sm ring-1 ring-slate-200">
+                <CardHeader>
+                  <div className="w-12 h-12 rounded-xl bg-accent/10 flex items-center justify-center mb-2 group-hover:bg-accent group-hover:text-white transition-colors text-accent">
+                    <Compass className="w-6 h-6" />
+                  </div>
+                  <CardTitle className="text-xl">MOS Compass</CardTitle>
+                  <CardDescription>Career mapping tool.</CardDescription>
+                </CardHeader>
+                <CardContent className="space-y-4">
+                  <p className="text-sm text-slate-600">Find military occupational specialties thar perfectly match your degree choice.</p>
+                  <div className="flex items-center text-xs font-semibold text-accent group-hover:gap-2 transition-all">
+                    EXPLORE ROLES <ChevronRight className="w-3 h-3" />
+                  </div>
+                </CardContent>
+              </Card>
+
+              <Card className="hover:shadow-lg transition-all cursor-pointer group border-none shadow-sm ring-1 ring-slate-200">
+                <CardHeader>
+                  <div className="w-12 h-12 rounded-xl bg-slate-900/10 flex items-center justify-center mb-2 group-hover:bg-slate-900 group-hover:text-white transition-colors text-slate-900">
+                    <Users className="w-6 h-6" />
+                  </div>
+                  <CardTitle className="text-xl">Cadet Network</CardTitle>
+                  <CardDescription>Peer-to-peer collaboration.</CardDescription>
+                </CardHeader>
+                <CardContent className="space-y-4">
+                  <p className="text-sm text-slate-600">Connect with thousands of student soldiers across the country.</p>
+                  <div className="flex items-center text-xs font-semibold text-slate-900 group-hover:gap-2 transition-all">
+                    JOIN THE CHAT <ChevronRight className="w-3 h-3" />
+                  </div>
+                </CardContent>
+              </Card>
+            </div>
           </div>
         </div>
       </main>
     );
   }
 
+  // --- Selection Interface ---
   return (
     <main className="min-h-screen bg-slate-950 flex flex-col items-center justify-center p-6 space-y-12">
       <div className="text-center space-y-4 max-w-2xl animate-in fade-in zoom-in duration-700">
