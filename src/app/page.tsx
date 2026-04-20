@@ -27,7 +27,7 @@ export default function Page() {
     console.log('Form submitted:', formData);
   };
 
-  // --- Undergraduate Workspace Interface ---
+  // --- Undergraduate Interface ---
   if (view === 'undergrad') {
     return (
       <main className="min-h-screen bg-slate-50 flex flex-col items-center justify-center p-4 md:p-8">
@@ -47,7 +47,7 @@ export default function Page() {
               </div>
               <div>
                 <CardTitle className="text-2xl font-bold text-slate-900">Academic Profile Setup</CardTitle>
-                <CardDescription className="text-base">Provide your current study details to help us map your military career trajectory accurately.</CardDescription>
+                <CardDescription className="text-base text-slate-500">Enter your degree details to map your military career trajectory.</CardDescription>
               </div>
             </CardHeader>
             <CardContent className="pt-8">
@@ -57,7 +57,7 @@ export default function Page() {
                     <Label htmlFor="course" className="text-sm font-semibold text-slate-700">Currently which course are you doing now?</Label>
                     <Input 
                       id="course" 
-                      placeholder="e.g. B.Sc. Computer Science" 
+                      placeholder="e.g. B.Tech Computer Science" 
                       className="h-12 border-slate-200 focus:ring-primary"
                       value={formData.course}
                       onChange={(e) => setFormData({...formData, course: e.target.value})}
