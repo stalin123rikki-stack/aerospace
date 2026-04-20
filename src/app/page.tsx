@@ -8,7 +8,8 @@ import {
   ClipboardList,
   ChevronLeft,
   Building2,
-  Search
+  Search,
+  CheckCircle2
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from '@/components/ui/card';
@@ -18,7 +19,7 @@ import { Checkbox } from '@/components/ui/checkbox';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 
 export default function Page() {
-  const [view, setView] = useState<'select' | 'undergrad' | 'graduated'>('select');
+  const [view, setView] = useState<'select' | 'undergrad' | 'graduated' | 'completed'>('select');
   const [formData, setFormData] = useState({
     course: '',
     duration: '',
@@ -29,8 +30,37 @@ export default function Page() {
 
   const handleFormSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    console.log('Form submitted:', formData);
+    setView('completed');
   };
+
+  // --- Completed Interface (Empty/Success state) ---
+  if (view === 'completed') {
+    return (
+      <main className="min-h-screen bg-slate-50 flex flex-col items-center justify-center p-4 md:p-8">
+        <div className="w-full max-w-md text-center space-y-6 animate-in fade-in zoom-in-95 duration-500">
+          <div className="flex justify-center">
+            <div className="w-20 h-20 rounded-full bg-primary/10 flex items-center justify-center text-primary">
+              <CheckCircle2 className="w-10 h-10" />
+            </div>
+          </div>
+          <div className="space-y-2">
+            <h1 className="text-3xl font-bold text-slate-900">Next Steps</h1>
+            <p className="text-slate-500 text-lg">Your profile has been successfully captured. This interface is now ready for further content.</p>
+          </div>
+          <div className="pt-6">
+            <Button 
+              variant="outline" 
+              size="lg" 
+              className="gap-2"
+              onClick={() => setView('select')}
+            >
+              <ChevronLeft className="w-4 h-4" /> Start Over
+            </Button>
+          </div>
+        </div>
+      </main>
+    );
+  }
 
   // --- Graduated Interface ---
   if (view === 'graduated') {
