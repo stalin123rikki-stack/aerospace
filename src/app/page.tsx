@@ -2,7 +2,7 @@ import React from 'react';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Shield, GraduationCap, Binary, Target } from 'lucide-react';
-import Image from 'next/image';
+import Link from 'next/link';
 
 export default function ArmyAIPage() {
   return (
@@ -10,15 +10,18 @@ export default function ArmyAIPage() {
       {/* Navigation */}
       <nav className="border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60 sticky top-0 z-50">
         <div className="container mx-auto px-4 h-16 flex items-center justify-between">
-          <div className="flex items-center gap-2">
+          <Link href="/" className="flex items-center gap-2">
             <div className="w-8 h-8 bg-primary rounded flex items-center justify-center">
               <Shield className="text-primary-foreground w-5 h-5" />
             </div>
             <span className="text-xl font-bold tracking-tighter">ARMY AI</span>
-          </div>
+          </Link>
           <div className="hidden md:flex items-center gap-6">
             <Button variant="ghost" size="sm">Programs</Button>
             <Button variant="ghost" size="sm">Technology</Button>
+            <Link href="/login">
+              <Button variant="outline" size="sm">Sign In</Button>
+            </Link>
             <Button size="sm">Contact Recruitment</Button>
           </div>
         </div>
@@ -45,7 +48,7 @@ export default function ArmyAIPage() {
       <section className="container mx-auto px-4 py-12 flex-grow">
         <div className="grid md:grid-cols-2 gap-8 max-w-5xl mx-auto">
           {/* Undergraduate Option */}
-          <Card className="group relative overflow-hidden border-2 hover:border-primary transition-all duration-300 cursor-pointer bg-card">
+          <Card className="group relative overflow-hidden border-2 hover:border-primary transition-all duration-300 bg-card">
             <div className="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-20 transition-opacity">
               <Target className="w-24 h-24" />
             </div>
@@ -64,14 +67,16 @@ export default function ArmyAIPage() {
                 <li className="flex items-center gap-2">• Skill-based AI Bootcamps</li>
                 <li className="flex items-center gap-2">• Academic Scholarship Support</li>
               </ul>
-              <Button className="w-full h-12 group-hover:bg-primary transition-colors" variant="outline">
-                Begin Application
-              </Button>
+              <Link href="/apply?track=undergrad">
+                <Button className="w-full h-12 group-hover:bg-primary transition-colors" variant="outline">
+                  Begin Application
+                </Button>
+              </Link>
             </CardContent>
           </Card>
 
           {/* Graduated Option */}
-          <Card className="group relative overflow-hidden border-2 hover:border-primary transition-all duration-300 cursor-pointer bg-card">
+          <Card className="group relative overflow-hidden border-2 hover:border-primary transition-all duration-300 bg-card">
             <div className="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-20 transition-opacity">
               <GraduationCap className="w-24 h-24" />
             </div>
@@ -90,9 +95,11 @@ export default function ArmyAIPage() {
                 <li className="flex items-center gap-2">• Advanced Research Roles</li>
                 <li className="flex items-center gap-2">• Leadership Command Tracks</li>
               </ul>
-              <Button className="w-full h-12 group-hover:bg-primary group-hover:text-primary-foreground transition-colors">
-                Apply for Commission
-              </Button>
+              <Link href="/apply?track=graduated">
+                <Button className="w-full h-12 group-hover:bg-primary group-hover:text-primary-foreground transition-colors">
+                  Apply for Commission
+                </Button>
+              </Link>
             </CardContent>
           </Card>
         </div>
