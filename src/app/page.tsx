@@ -37,7 +37,7 @@ export default function Page() {
             className="gap-2 text-slate-500 hover:text-slate-900" 
             onClick={() => setView('select')}
           >
-            <ChevronLeft className="w-4 h-4" /> Back to Pathways
+            <ChevronLeft className="w-4 h-4" /> Back
           </Button>
 
           <Card className="border-none shadow-xl ring-1 ring-slate-200">
