@@ -8,12 +8,12 @@ export default function WelcomePage() {
 
   useEffect(() => {
     // Generate random positions and sizes for "crackers" after hydration to avoid mismatches
-    const newCrackers = Array.from({ length: 20 }).map((_, i) => ({
+    const newCrackers = Array.from({ length: 15 }).map((_, i) => ({
       id: i,
       top: `${Math.random() * 80 + 10}%`,
       left: `${Math.random() * 80 + 10}%`,
       delay: `${Math.random() * 2}s`,
-      size: Math.random() * 60 + 20,
+      size: Math.random() * 40 + 20,
     }));
     setCrackers(newCrackers);
   }, []);
@@ -39,18 +39,18 @@ export default function WelcomePage() {
 
       {/* Main Text */}
       <div className="relative z-10">
-        <h1 className="text-5xl md:text-8xl font-black tracking-tighter text-white text-center drop-shadow-[0_0_50px_rgba(255,255,255,0.8)] animate-in fade-in zoom-in duration-1000 uppercase leading-none">
-          WE <br className="md:hidden" /> WELCOMES <br className="md:hidden" /> YOU
+        <h1 className="text-5xl md:text-7xl font-bold tracking-tight text-white text-center drop-shadow-[0_0_30px_rgba(255,255,255,0.5)] animate-in fade-in zoom-in duration-1000 uppercase leading-none">
+          WELCOME
         </h1>
       </div>
       
       {/* Floating sparkles around the text */}
       <div className="absolute inset-0 pointer-events-none">
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full h-full max-w-4xl max-h-4xl">
-          <Sparkles className="absolute top-1/4 left-1/4 text-primary animate-bounce delay-100" size={64} />
-          <Sparkles className="absolute top-3/4 right-1/4 text-accent animate-bounce delay-300" size={48} />
-          <Sparkles className="absolute bottom-1/4 left-1/3 text-yellow-500 animate-bounce delay-500" size={72} />
-          <Sparkles className="absolute top-1/3 right-1/3 text-white animate-pulse" size={32} />
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full h-full max-w-2xl max-h-2xl">
+          <Sparkles className="absolute top-1/4 left-1/4 text-primary animate-bounce delay-100" size={48} />
+          <Sparkles className="absolute top-3/4 right-1/4 text-accent animate-bounce delay-300" size={32} />
+          <Sparkles className="absolute bottom-1/4 left-1/3 text-yellow-500 animate-bounce delay-500" size={40} />
+          <Sparkles className="absolute top-1/3 right-1/3 text-white animate-pulse" size={24} />
         </div>
       </div>
     </main>
