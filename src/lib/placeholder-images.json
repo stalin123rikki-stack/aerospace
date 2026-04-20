@@ -1,3 +1,28 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "hero-landscape",
+      "description": "A stunning modern landscape for website heroes.",
+      "imageUrl": "https://picsum.photos/seed/webcanvas1/1200/600",
+      "imageHint": "modern workspace"
+    },
+    {
+      "id": "feature-1",
+      "description": "Clean abstract background for feature sections.",
+      "imageUrl": "https://picsum.photos/seed/webcanvas2/600/400",
+      "imageHint": "technology abstract"
+    },
+    {
+      "id": "gallery-1",
+      "description": "Professional photography for image galleries.",
+      "imageUrl": "https://picsum.photos/seed/webcanvas3/800/600",
+      "imageHint": "creative office"
+    },
+    {
+      "id": "gallery-2",
+      "description": "Minimalist design aesthetic.",
+      "imageUrl": "https://picsum.photos/seed/webcanvas4/800/600",
+      "imageHint": "minimal architecture"
+    }
+  ]
 }
