@@ -47,7 +47,7 @@ export default function Page() {
               </div>
               <div>
                 <CardTitle className="text-2xl font-bold text-slate-900">Academic Profile Setup</CardTitle>
-                <CardDescription className="text-base text-slate-500">Enter your degree details to map your military career trajectory.</CardDescription>
+                <CardDescription className="text-base text-slate-500">Enter your degree details to get started with your program.</CardDescription>
               </div>
             </CardHeader>
             <CardContent className="pt-8">
@@ -104,7 +104,7 @@ export default function Page() {
           </Card>
           
           <p className="text-center text-slate-400 text-sm">
-            Your data is used to customize your military training recommendations.
+            Your data is used to customize your recommendations.
           </p>
         </div>
       </main>
@@ -124,7 +124,7 @@ export default function Page() {
           <div className="h-1 w-12 bg-primary rounded-full" />
         </div>
         <p className="text-slate-400 text-lg">
-          Choose the program that fits your current academic status to receive tailored military training and career options.
+          Choose the program that fits your current academic status to receive tailored options.
         </p>
       </div>
 
@@ -139,7 +139,7 @@ export default function Page() {
           </div>
           <div className="flex-grow">
             <h2 className="text-2xl font-bold text-white mb-1">Graduated</h2>
-            <p className="text-slate-400 text-sm">Post-degree commissioning and career pathways.</p>
+            <p className="text-slate-400 text-sm">Post-degree pathways and career options.</p>
           </div>
           <ArrowRight className="w-6 h-6 text-slate-600 group-hover:text-primary transition-colors" />
         </button>
@@ -154,7 +154,7 @@ export default function Page() {
           </div>
           <div className="flex-grow">
             <h2 className="text-2xl font-bold text-white mb-1">Undergraduated</h2>
-            <p className="text-slate-400 text-sm">Student-to-Soldier programs and active scholarships.</p>
+            <p className="text-slate-400 text-sm">Student programs and active scholarship opportunities.</p>
           </div>
           <ArrowRight className="w-6 h-6 text-slate-600 group-hover:text-accent transition-colors" />
         </button>
