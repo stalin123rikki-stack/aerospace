@@ -39,7 +39,7 @@ export default function WelcomePage() {
 
       {/* Main Text */}
       <div className="relative z-10">
-        <h1 className="text-7xl md:text-[12rem] font-black tracking-tighter text-white text-center drop-shadow-[0_0_50px_rgba(255,255,255,0.8)] animate-in fade-in zoom-in duration-1000 uppercase leading-none">
+        <h1 className="text-5xl md:text-8xl font-black tracking-tighter text-white text-center drop-shadow-[0_0_50px_rgba(255,255,255,0.8)] animate-in fade-in zoom-in duration-1000 uppercase leading-none">
           WE <br className="md:hidden" /> WELCOMES <br className="md:hidden" /> YOU
         </h1>
       </div>
