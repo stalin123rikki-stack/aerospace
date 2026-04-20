@@ -34,7 +34,6 @@ export default function Page() {
   const handleFormSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     console.log('Form submitted:', formData);
-    // You could add a toast here for feedback
   };
 
   // --- Undergraduate Workspace Interface ---
@@ -154,56 +153,6 @@ export default function Page() {
                 </form>
               </CardContent>
             </Card>
-
-            <div className="grid md:grid-cols-3 gap-6">
-              <Card className="hover:shadow-lg transition-all cursor-pointer group border-none shadow-sm ring-1 ring-slate-200">
-                <CardHeader>
-                  <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center mb-2 group-hover:bg-primary group-hover:text-white transition-colors text-primary">
-                    <BookOpen className="w-6 h-6" />
-                  </div>
-                  <CardTitle className="text-xl">Academic Tracks</CardTitle>
-                  <CardDescription>Military-aligned coursework.</CardDescription>
-                </CardHeader>
-                <CardContent className="space-y-4">
-                  <p className="text-sm text-slate-600">Complete modules designed to bridge the gap between your major and leadership.</p>
-                  <div className="flex items-center text-xs font-semibold text-primary group-hover:gap-2 transition-all">
-                    RESUME TRAINING <ChevronRight className="w-3 h-3" />
-                  </div>
-                </CardContent>
-              </Card>
-
-              <Card className="hover:shadow-lg transition-all cursor-pointer group border-none shadow-sm ring-1 ring-slate-200">
-                <CardHeader>
-                  <div className="w-12 h-12 rounded-xl bg-accent/10 flex items-center justify-center mb-2 group-hover:bg-accent group-hover:text-white transition-colors text-accent">
-                    <Compass className="w-6 h-6" />
-                  </div>
-                  <CardTitle className="text-xl">MOS Compass</CardTitle>
-                  <CardDescription>Career mapping tool.</CardDescription>
-                </CardHeader>
-                <CardContent className="space-y-4">
-                  <p className="text-sm text-slate-600">Find military occupational specialties that perfectly match your degree choice.</p>
-                  <div className="flex items-center text-xs font-semibold text-accent group-hover:gap-2 transition-all">
-                    EXPLORE ROLES <ChevronRight className="w-3 h-3" />
-                  </div>
-                </CardContent>
-              </Card>
-
-              <Card className="hover:shadow-lg transition-all cursor-pointer group border-none shadow-sm ring-1 ring-slate-200">
-                <CardHeader>
-                  <div className="w-12 h-12 rounded-xl bg-slate-900/10 flex items-center justify-center mb-2 group-hover:bg-slate-900 group-hover:text-white transition-colors text-slate-900">
-                    <Users className="w-6 h-6" />
-                  </div>
-                  <CardTitle className="text-xl">Cadet Network</CardTitle>
-                  <CardDescription>Peer-to-peer collaboration.</CardDescription>
-                </CardHeader>
-                <CardContent className="space-y-4">
-                  <p className="text-sm text-slate-600">Connect with thousands of student soldiers across the country.</p>
-                  <div className="flex items-center text-xs font-semibold text-slate-900 group-hover:gap-2 transition-all">
-                    JOIN THE CHAT <ChevronRight className="w-3 h-3" />
-                  </div>
-                </CardContent>
-              </Card>
-            </div>
           </div>
         </div>
       </main>
