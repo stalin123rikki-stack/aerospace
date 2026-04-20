@@ -61,7 +61,7 @@ export default function WelcomePage() {
       {/* Main Text */}
       <div className="relative z-20">
         <h1 className="text-6xl md:text-8xl font-black tracking-tighter text-white text-center drop-shadow-[0_0_40px_rgba(255,255,255,0.4)] animate-in fade-in zoom-in duration-1000 uppercase italic">
-          WELCOME
+          WELLCOME
         </h1>
       </div>
       
