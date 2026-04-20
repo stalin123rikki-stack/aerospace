@@ -115,14 +115,6 @@ export default function Page() {
   return (
     <main className="min-h-screen bg-slate-950 flex flex-col items-center justify-center p-6 space-y-12">
       <div className="text-center space-y-4 max-w-2xl animate-in fade-in zoom-in duration-700">
-        <h1 className="text-4xl md:text-5xl font-black text-white tracking-tight uppercase">
-          Select Your Pathway
-        </h1>
-        <div className="flex justify-center gap-2">
-          <div className="h-1 w-12 bg-primary rounded-full" />
-          <div className="h-1 w-6 bg-accent rounded-full" />
-          <div className="h-1 w-12 bg-primary rounded-full" />
-        </div>
         <p className="text-slate-400 text-lg">
           Choose the program that fits your current academic status to receive tailored options.
         </p>
