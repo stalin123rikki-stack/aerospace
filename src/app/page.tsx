@@ -13,14 +13,29 @@ import {
   Bell,
   Settings,
   ChevronRight,
-  Target
+  Target,
+  ClipboardList
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
+import { Input } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 
 export default function Page() {
   const [view, setView] = useState<'select' | 'undergrad'>('select');
+  const [formData, setFormData] = useState({
+    course: '',
+    duration: '',
+    gradYear: ''
+  });
+
+  const handleFormSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    console.log('Form submitted:', formData);
+    // You could add a toast here for feedback
+  };
 
   // --- Undergraduate Workspace Interface ---
   if (view === 'undergrad') {
@@ -77,13 +92,68 @@ export default function Page() {
             <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
               <div>
                 <h2 className="text-3xl font-bold text-slate-900">Welcome back, Cadet</h2>
-                <p className="text-slate-500">Here is your current academic and military progress.</p>
+                <p className="text-slate-500">Please keep your academic profile updated for precision career mapping.</p>
               </div>
               <div className="flex gap-2">
-                <Badge variant="outline" className="px-3 py-1">GPA: 3.8</Badge>
-                <Badge variant="outline" className="px-3 py-1">PT Score: 285</Badge>
+                <Badge variant="outline" className="px-3 py-1 bg-white">GPA: 3.8</Badge>
+                <Badge variant="outline" className="px-3 py-1 bg-white">PT Score: 285</Badge>
               </div>
             </div>
+
+            {/* Course Information Form */}
+            <Card className="border-none shadow-sm ring-1 ring-slate-200">
+              <CardHeader className="flex flex-row items-center gap-4">
+                <div className="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center text-primary">
+                  <ClipboardList className="w-6 h-6" />
+                </div>
+                <div>
+                  <CardTitle className="text-lg">Academic Profile Setup</CardTitle>
+                  <CardDescription>Tell us about your current studies to tailor your military pathway.</CardDescription>
+                </div>
+              </CardHeader>
+              <CardContent>
+                <form onSubmit={handleFormSubmit} className="grid md:grid-cols-3 gap-6">
+                  <div className="space-y-2">
+                    <Label htmlFor="course">Currently which course are you doing now?</Label>
+                    <Input 
+                      id="course" 
+                      placeholder="e.g. B.Sc. Computer Science" 
+                      value={formData.course}
+                      onChange={(e) => setFormData({...formData, course: e.target.value})}
+                    />
+                  </div>
+                  <div className="space-y-2">
+                    <Label htmlFor="duration">Duration of course</Label>
+                    <Select onValueChange={(value) => setFormData({...formData, duration: value})}>
+                      <SelectTrigger id="duration">
+                        <SelectValue placeholder="Select duration" />
+                      </SelectTrigger>
+                      <SelectContent>
+                        <SelectItem value="2">2 Years</SelectItem>
+                        <SelectItem value="3">3 Years</SelectItem>
+                        <SelectItem value="4">4 Years</SelectItem>
+                        <SelectItem value="5">5+ Years</SelectItem>
+                      </SelectContent>
+                    </Select>
+                  </div>
+                  <div className="space-y-2">
+                    <Label htmlFor="gradYear">Graduation Year</Label>
+                    <Input 
+                      id="gradYear" 
+                      type="number" 
+                      placeholder="e.g. 2026" 
+                      value={formData.gradYear}
+                      onChange={(e) => setFormData({...formData, gradYear: e.target.value})}
+                    />
+                  </div>
+                  <div className="md:col-span-3 flex justify-end">
+                    <Button type="submit" className="gap-2">
+                      Update Academic Profile <ArrowRight className="w-4 h-4" />
+                    </Button>
+                  </div>
+                </form>
+              </CardContent>
+            </Card>
 
             <div className="grid md:grid-cols-3 gap-6">
               <Card className="hover:shadow-lg transition-all cursor-pointer group border-none shadow-sm ring-1 ring-slate-200">
@@ -111,7 +181,7 @@ export default function Page() {
                   <CardDescription>Career mapping tool.</CardDescription>
                 </CardHeader>
                 <CardContent className="space-y-4">
-                  <p className="text-sm text-slate-600">Find military occupational specialties thar perfectly match your degree choice.</p>
+                  <p className="text-sm text-slate-600">Find military occupational specialties that perfectly match your degree choice.</p>
                   <div className="flex items-center text-xs font-semibold text-accent group-hover:gap-2 transition-all">
                     EXPLORE ROLES <ChevronRight className="w-3 h-3" />
                   </div>
