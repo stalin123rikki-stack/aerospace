@@ -33,29 +33,29 @@ export default function Page() {
     setView('completed');
   };
 
-  // --- Completed Interface (Empty/Success state) ---
+  // --- Completed Interface (Success state) ---
   if (view === 'completed') {
     return (
-      <main className="min-h-screen bg-slate-50 flex flex-col items-center justify-center p-4 md:p-8">
-        <div className="w-full max-w-md text-center space-y-6 animate-in fade-in zoom-in-95 duration-500">
-          <div className="flex justify-center">
-            <div className="w-20 h-20 rounded-full bg-primary/10 flex items-center justify-center text-primary">
-              <CheckCircle2 className="w-10 h-10" />
+      <main className="min-h-screen bg-slate-50 flex flex-col items-center justify-start p-4 md:p-8">
+        <div className="w-full max-w-2xl space-y-8 animate-in fade-in slide-in-from-bottom-4 duration-500">
+          <Button 
+            variant="ghost" 
+            className="gap-2 text-slate-500 hover:text-slate-900" 
+            onClick={() => setView('select')}
+          >
+            <ChevronLeft className="w-4 h-4" /> Back
+          </Button>
+
+          <div className="flex flex-col items-center justify-center pt-20 text-center space-y-6">
+            <div className="flex justify-center">
+              <div className="w-20 h-20 rounded-full bg-primary/10 flex items-center justify-center text-primary">
+                <CheckCircle2 className="w-10 h-10" />
+              </div>
             </div>
-          </div>
-          <div className="space-y-2">
-            <h1 className="text-3xl font-bold text-slate-900">Next Steps</h1>
-            <p className="text-slate-500 text-lg">Your profile has been successfully captured. This interface is now ready for further content.</p>
-          </div>
-          <div className="pt-6">
-            <Button 
-              variant="outline" 
-              size="lg" 
-              className="gap-2"
-              onClick={() => setView('select')}
-            >
-              <ChevronLeft className="w-4 h-4" /> Start Over
-            </Button>
+            <div className="space-y-2">
+              <h1 className="text-3xl font-bold text-slate-900">Next Steps</h1>
+              <p className="text-slate-500 text-lg">Your profile has been successfully captured. This interface is now ready for further content.</p>
+            </div>
           </div>
         </div>
       </main>
