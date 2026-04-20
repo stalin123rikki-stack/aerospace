@@ -6,20 +6,25 @@ import {
   School, 
   ArrowRight, 
   ClipboardList,
-  ChevronLeft
+  ChevronLeft,
+  Building2,
+  Image as ImageIcon
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
+import Image from 'next/image';
+import { PlaceHolderImages } from '@/lib/placeholder-images';
 
 export default function Page() {
   const [view, setView] = useState<'select' | 'undergrad' | 'graduated'>('select');
   const [formData, setFormData] = useState({
     course: '',
     duration: '',
-    gradYear: ''
+    gradYear: '',
+    company: ''
   });
 
   const handleFormSubmit = (e: React.FormEvent) => {
@@ -27,11 +32,15 @@ export default function Page() {
     console.log('Form submitted:', formData);
   };
 
-  // --- Graduated Interface (Empty) ---
+  // --- Graduated Interface ---
   if (view === 'graduated') {
+    const professionalImages = PlaceHolderImages.filter(img => 
+      ['hero-landscape', 'gallery-1', 'gallery-2'].includes(img.id)
+    );
+
     return (
       <main className="min-h-screen bg-slate-50 flex flex-col items-center justify-start p-4 md:p-8">
-        <div className="w-full max-w-4xl space-y-6">
+        <div className="w-full max-w-4xl space-y-8 animate-in fade-in slide-in-from-bottom-4 duration-500">
           <Button 
             variant="ghost" 
             className="gap-2 text-slate-500 hover:text-slate-900" 
@@ -40,12 +49,59 @@ export default function Page() {
             <ChevronLeft className="w-4 h-4" /> Back
           </Button>
           
-          <div className="h-[60vh] flex items-center justify-center border-2 border-dashed border-slate-200 rounded-3xl bg-white/50">
-            <div className="text-center space-y-2">
-              <GraduationCap className="w-12 h-12 text-slate-300 mx-auto" />
-              <p className="text-slate-400 font-medium">Graduated space is ready for your content.</p>
-            </div>
-          </div>
+          <Card className="border-none shadow-xl ring-1 ring-slate-200 overflow-hidden">
+            <CardHeader className="space-y-4 pb-8 border-b bg-white">
+              <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center text-primary">
+                <Building2 className="w-7 h-7" />
+              </div>
+              <div>
+                <CardTitle className="text-2xl font-bold text-slate-900">Professional Profile Setup</CardTitle>
+                <CardDescription className="text-base text-slate-500">Tell us about your current professional status.</CardDescription>
+              </div>
+            </CardHeader>
+            <CardContent className="pt-8 space-y-8">
+              <form onSubmit={handleFormSubmit} className="space-y-6">
+                <div className="space-y-3">
+                  <Label htmlFor="company" className="text-sm font-semibold text-slate-700">Which company are you with now?</Label>
+                  <Input 
+                    id="company" 
+                    placeholder="e.g. Google, Microsoft, or your startup" 
+                    className="h-12 border-slate-200 focus:ring-primary"
+                    value={formData.company}
+                    onChange={(e) => setFormData({...formData, company: e.target.value})}
+                  />
+                </div>
+                <div className="flex justify-end">
+                  <Button type="submit" size="lg" className="px-8 h-12 gap-2 shadow-lg shadow-primary/20">
+                    Save Profile <ArrowRight className="w-4 h-4" />
+                  </Button>
+                </div>
+              </form>
+
+              <div className="pt-8 border-t border-slate-100">
+                <div className="flex items-center gap-2 mb-6 text-slate-900 font-semibold">
+                  <ImageIcon className="w-5 h-5 text-primary" />
+                  <h3>Professional Gallery</h3>
+                </div>
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                  {professionalImages.map((img) => (
+                    <div key={img.id} className="group relative aspect-[4/3] rounded-xl overflow-hidden shadow-md">
+                      <Image 
+                        src={img.imageUrl} 
+                        alt={img.description} 
+                        fill 
+                        className="object-cover transition-transform duration-500 group-hover:scale-110"
+                        data-ai-hint={img.imageHint}
+                      />
+                      <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-4">
+                        <p className="text-white text-xs font-medium">{img.description}</p>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </CardContent>
+          </Card>
         </div>
       </main>
     );
