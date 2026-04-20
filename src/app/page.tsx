@@ -15,7 +15,7 @@ import { Label } from '@/components/ui/label';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 
 export default function Page() {
-  const [view, setView] = useState<'select' | 'undergrad'>('select');
+  const [view, setView] = useState<'select' | 'undergrad' | 'graduated'>('select');
   const [formData, setFormData] = useState({
     course: '',
     duration: '',
@@ -26,6 +26,30 @@ export default function Page() {
     e.preventDefault();
     console.log('Form submitted:', formData);
   };
+
+  // --- Graduated Interface (Empty) ---
+  if (view === 'graduated') {
+    return (
+      <main className="min-h-screen bg-slate-50 flex flex-col items-center justify-start p-4 md:p-8">
+        <div className="w-full max-w-4xl space-y-6">
+          <Button 
+            variant="ghost" 
+            className="gap-2 text-slate-500 hover:text-slate-900" 
+            onClick={() => setView('select')}
+          >
+            <ChevronLeft className="w-4 h-4" /> Back
+          </Button>
+          
+          <div className="h-[60vh] flex items-center justify-center border-2 border-dashed border-slate-200 rounded-3xl bg-white/50">
+            <div className="text-center space-y-2">
+              <GraduationCap className="w-12 h-12 text-slate-300 mx-auto" />
+              <p className="text-slate-400 font-medium">Graduated space is ready for your content.</p>
+            </div>
+          </div>
+        </div>
+      </main>
+    );
+  }
 
   // --- Undergraduate Interface ---
   if (view === 'undergrad') {
@@ -123,7 +147,7 @@ export default function Page() {
       <div className="w-full max-w-4xl grid md:grid-cols-2 gap-6 animate-in slide-in-from-bottom-8 duration-1000">
         {/* Graduated Bar */}
         <button 
-          onClick={() => alert('Graduated space coming soon!')}
+          onClick={() => setView('graduated')}
           className="group relative flex items-center gap-6 p-8 bg-slate-900 border border-slate-800 rounded-2xl text-left hover:bg-slate-800/80 transition-all hover:scale-[1.02] hover:border-primary/50 shadow-2xl"
         >
           <div className="flex-shrink-0 w-16 h-16 rounded-xl bg-primary/10 flex items-center justify-center group-hover:bg-primary/20 transition-colors">
