@@ -1,0 +1,337 @@
+{
+  "entities": {
+    "Website": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Website",
+      "type": "object",
+      "description": "Represents a single website project created by a user.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the Website entity."
+        },
+        "userId": {
+          "type": "string",
+          "description": "Reference to the user who owns this website. (Relationship: User 1:N Website)"
+        },
+        "name": {
+          "type": "string",
+          "description": "The user-defined name for the website project."
+        },
+        "description": {
+          "type": "string",
+          "description": "An optional description for the website."
+        },
+        "publishedUrl": {
+          "type": "string",
+          "description": "The URL where the website is published.",
+          "format": "uri"
+        },
+        "createdAt": {
+          "type": "string",
+          "description": "Timestamp when the website project was created.",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "description": "Timestamp when the website project was last updated.",
+          "format": "date-time"
+        },
+        "publishedAt": {
+          "type": "string",
+          "description": "Timestamp when the website was last published.",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "userId",
+        "name",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Page": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Page",
+      "type": "object",
+      "description": "Represents a single page within a website project.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the Page entity."
+        },
+        "websiteId": {
+          "type": "string",
+          "description": "Reference to the Website this page belongs to. (Relationship: Website 1:N Page)"
+        },
+        "name": {
+          "type": "string",
+          "description": "The user-defined name for the page (e.g., 'Home', 'About Us')."
+        },
+        "slug": {
+          "type": "string",
+          "description": "A URL-friendly identifier for the page, used in the published website URL."
+        },
+        "order": {
+          "type": "number",
+          "description": "The display order of the page within the website's navigation."
+        },
+        "seoTitle": {
+          "type": "string",
+          "description": "The SEO-friendly title for the page, typically displayed in browser tabs or search results."
+        },
+        "seoDescription": {
+          "type": "string",
+          "description": "A brief description of the page's content for search engine optimization."
+        },
+        "createdAt": {
+          "type": "string",
+          "description": "Timestamp when the page was created.",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "description": "Timestamp when the page was last updated.",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "websiteId",
+        "name",
+        "slug",
+        "order",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "PageElement": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "PageElement",
+      "type": "object",
+      "description": "Represents a customizable content block or section placed on a specific page.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the PageElement entity."
+        },
+        "pageId": {
+          "type": "string",
+          "description": "Reference to the Page where this element is placed. (Relationship: Page 1:N PageElement)"
+        },
+        "elementType": {
+          "type": "string",
+          "description": "The predefined type of content block (e.g., 'header', 'paragraph', 'imageBlock', 'gallery', 'callToAction')."
+        },
+        "content": {
+          "type": "string",
+          "description": "A JSON string containing the specific data for this element (e.g., text, image asset IDs, button labels). For example, for a text block: '{\"text\":\"Welcome!\", \"fontSize\":\"24px\"}'."
+        },
+        "styles": {
+          "type": "string",
+          "description": "A JSON string containing styling properties applied to this element (e.g., background color, padding, margins). For example: '{\"backgroundColor\":\"#F0F0F0\", \"padding\":\"10px\"}'."
+        },
+        "order": {
+          "type": "number",
+          "description": "The z-index or rendering order of the element on the page."
+        },
+        "positionX": {
+          "type": "number",
+          "description": "The X-coordinate (horizontal position) of the element on the page canvas."
+        },
+        "positionY": {
+          "type": "number",
+          "description": "The Y-coordinate (vertical position) of the element on the page canvas."
+        },
+        "width": {
+          "type": "number",
+          "description": "The width of the element in pixels or percentage, relative to its container."
+        },
+        "height": {
+          "type": "number",
+          "description": "The height of the element in pixels or percentage, relative to its container."
+        },
+        "createdAt": {
+          "type": "string",
+          "description": "Timestamp when the page element was created.",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "description": "Timestamp when the page element was last updated.",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "pageId",
+        "elementType",
+        "content",
+        "styles",
+        "order",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Asset": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Asset",
+      "type": "object",
+      "description": "Represents an uploaded media file (e.g., image, video) for use within website projects.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the Asset entity."
+        },
+        "userId": {
+          "type": "string",
+          "description": "Reference to the user who uploaded this asset. (Relationship: User 1:N Asset)"
+        },
+        "filename": {
+          "type": "string",
+          "description": "The original filename of the uploaded asset."
+        },
+        "mimeType": {
+          "type": "string",
+          "description": "The MIME type of the asset (e.g., 'image/jpeg', 'video/mp4')."
+        },
+        "url": {
+          "type": "string",
+          "description": "The publicly accessible URL where the asset is stored.",
+          "format": "uri"
+        },
+        "thumbnailUrl": {
+          "type": "string",
+          "description": "An optional URL for a smaller thumbnail image of the asset, if applicable.",
+          "format": "uri"
+        },
+        "altText": {
+          "type": "string",
+          "description": "Alternative text for the asset, important for accessibility and SEO, especially for images."
+        },
+        "size": {
+          "type": "number",
+          "description": "The size of the asset file in bytes."
+        },
+        "uploadedAt": {
+          "type": "string",
+          "description": "Timestamp when the asset was uploaded.",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "userId",
+        "filename",
+        "mimeType",
+        "url",
+        "size",
+        "uploadedAt"
+      ]
+    }
+  },
+  "auth": {
+    "providers": [
+      "password",
+      "anonymous"
+    ]
+  },
+  "firestore": {
+    "structure": [
+      {
+        "path": "/users/{userId}/websites/{websiteId}",
+        "definition": {
+          "entityName": "Website",
+          "schema": {
+            "$ref": "#/backend/entities/Website"
+          },
+          "description": "Collection for individual website projects, owned by a specific user. The `{userId}` wildcard ensures path-based ownership. Documents contain `userId` field (redundant with path, but good practice for consistency).",
+          "params": [
+            {
+              "name": "userId",
+              "description": "The unique identifier of the user who owns the website."
+            },
+            {
+              "name": "websiteId",
+              "description": "The unique identifier for the specific website project."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/users/{userId}/websites/{websiteId}/pages/{pageId}",
+        "definition": {
+          "entityName": "Page",
+          "schema": {
+            "$ref": "#/backend/entities/Page"
+          },
+          "description": "Subcollection for pages belonging to a specific website. Includes denormalized 'websiteOwnerId' (from the parent Website) for authorization independence.",
+          "params": [
+            {
+              "name": "userId",
+              "description": "The unique identifier of the user who owns the website (and thus the page)."
+            },
+            {
+              "name": "websiteId",
+              "description": "The unique identifier for the parent website project."
+            },
+            {
+              "name": "pageId",
+              "description": "The unique identifier for the specific page within the website."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/users/{userId}/websites/{websiteId}/pages/{pageId}/elements/{pageElementId}",
+        "definition": {
+          "entityName": "PageElement",
+          "schema": {
+            "$ref": "#/backend/entities/PageElement"
+          },
+          "description": "Subcollection for content elements within a specific page. Includes denormalized 'websiteOwnerId' (from the grandparent Website) for authorization independence.",
+          "params": [
+            {
+              "name": "userId",
+              "description": "The unique identifier of the user who owns the website (and thus the page element)."
+            },
+            {
+              "name": "websiteId",
+              "description": "The unique identifier for the parent website project."
+            },
+            {
+              "name": "pageId",
+              "description": "The unique identifier for the parent page."
+            },
+            {
+              "name": "pageElementId",
+              "description": "The unique identifier for the specific page element."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/users/{userId}/assets/{assetId}",
+        "definition": {
+          "entityName": "Asset",
+          "schema": {
+            "$ref": "#/backend/entities/Asset"
+          },
+          "description": "Collection for user-uploaded assets (images, media files). The `{userId}` wildcard ensures path-based ownership. Documents contain `userId` field (redundant with path, but good practice for consistency).",
+          "params": [
+            {
+              "name": "userId",
+              "description": "The unique identifier of the user who uploaded the asset."
+            },
+            {
+              "name": "assetId",
+              "description": "The unique identifier for the specific asset."
+            }
+          ]
+        }
+      }
+    ],
+    "reasoning": "The recommended Firestore structure for WebCanvas Studio prioritizes Authorization Independence and Queryable Authorization Patterns (QAPs) by adopting a deeply nested, user-owned hierarchy. Each user has their own dedicated subcollections for websites and assets, making access control straightforward and efficient.\n\n**Authorization Independence via Denormalization (Mandate A):**\nTo eliminate the need for `get()` calls in security rules, crucial for atomic operations and robust authorization, the `userId` (representing the website owner) is denormalized into subcollection documents. Specifically:\n\n*   **Website:** Documents are stored under `/users/{userId}/websites/{websiteId}`. The `userId` in the path directly ties ownership to the authenticated user (`request.auth.uid`).\n*   **Page:** Documents for pages are stored under `/users/{userId}/websites/{websiteId}/pages/{pageId}`. To ensure authorization independence, each `Page` document will contain a `websiteOwnerId` field, explicitly storing the ID of the user who owns the parent `Website`. This allows a security rule to verify `request.auth.uid == resource.data.websiteOwnerId` without needing to fetch the parent `Website` document.\n*   **PageElement:** Documents for page elements are stored under `/users/{userId}/websites/{websiteId}/pages/{pageId}/elements/{pageElementId}`. Similar to `Page`, each `PageElement` document will also include the `websiteOwnerId` field. This enables independent authorization checks directly on the `PageElement` document.\n*   **Asset:** Documents for assets are stored under `/users/{userId}/assets/{assetId}`. The `userId` in the path directly indicates ownership, requiring no further denormalization for authorization purposes within this specific collection.\n\n**Queryable Authorization Patterns (QAPs) (Mandate C):**\nThis structure inherently supports QAPs, enabling secure and efficient list operations:\n\n*   **Listing User's Websites:** A user can securely list all their websites by querying `/users/{request.auth.uid}/websites`. Security rules can easily check `request.auth.uid == userId` (from the path).\n*   **Listing Pages for a Website:** A user can list all pages for a specific website they own by querying `/users/{request.auth.uid}/websites/{websiteId}/pages`. The security rule can leverage the path and the denormalized `websiteOwnerId` field for robust verification.\n*   **Listing Elements for a Page:** Similarly, elements for a page can be listed via `/users/{request.auth.uid}/websites/{websiteId}/pages/{pageId}/elements`. The denormalized `websiteOwnerId` facilitates secure access.\n*   **Listing User's Assets:** A user can list all their uploaded assets by querying `/users/{request.auth.uid}/assets`.\n\n**Structural Segregation (Mandate B):** All documents within a given collection path (e.g., all `Website` documents under a user's `websites` subcollection) share the same security posture: they are owned and accessible only by that specific user. There's no mixing of public/private or different permission levels within these paths, simplifying rules significantly. Global roles or collaborative features would introduce new top-level collections (e.g., `/global_roles/{uid}` or `/projects/{projectId}`).\n\nThis design ensures that authorization rules are simple, atomic, explicit, and easy to debug, while providing a scalable foundation for the WebCanvas Studio application."
+  }
+}

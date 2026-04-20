@@ -1,0 +1,118 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    /**
+     * WebCanvas Studio Security Rules
+     * 
+     * Core Philosophy:
+     * This ruleset enforces a strict user-ownership model using a hierarchical data structure. 
+     * All resources (Websites, Pages, Elements, and Assets) are nested under a specific 
+     * user's path (/users/{userId}/...), ensuring that authorization is primarily 
+     * derived from the document's location in the database.
+     * 
+     * Data Structure:
+     * - Websites: /users/{userId}/websites/{websiteId}
+     * - Pages: /users/{userId}/websites/{websiteId}/pages/{pageId}
+     * - Page Elements: /users/{userId}/websites/{websiteId}/pages/{pageId}/elements/{pageElementId}
+     * - Assets: /users/{userId}/assets/{assetId}
+     * 
+     * Key Security Decisions:
+     * 1. Path-Based Authorization: Access is granted only if the authenticated user's 
+     *    UID matches the {userId} wildcard in the path.
+     * 2. Relational Integrity: On creation, rules verify that internal ID fields 
+     *    (like websiteId or userId) match the path parameters to prevent data misalignment.
+     * 3. Resource-Only Updates: All update and delete operations explicitly verify the 
+     *    existence of the document to prevent operations on non-existent data.
+     * 4. Prototyping Flexibility: Data types and general schemas are not enforced to 
+     *    allow for rapid front-end iteration, focusing purely on authorization.
+     */
+
+    // --- Helper Functions ---
+
+    /**
+     * @description Checks if the user is authenticated.
+     */
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    /**
+     * @description Checks if the authenticated user matches the provided userId from the path.
+     * @param userId The UID extracted from the document path.
+     */
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    /**
+     * @description Combines ownership check with existence check for state-changing operations.
+     * @param userId The UID extracted from the document path.
+     */
+    function isExistingOwner(userId) {
+      return resource != null && isOwner(userId);
+    }
+
+    // --- Collection Rules ---
+
+    /**
+     * @description Authorization for website projects owned by a specific user.
+     * @path /users/{userId}/websites/{websiteId}
+     * @allow (create) User 'abc' creates a website under /users/abc/websites/site1 with userId: 'abc'.
+     * @deny (create) User 'abc' attempts to create a website under /users/xyz/websites/site1.
+     * @principle Restricts access to the user's own data tree and validates ownership field consistency.
+     */
+    match /users/{userId}/websites/{websiteId} {
+      allow get: if isOwner(userId);
+      allow list: if isOwner(userId);
+      allow create: if isOwner(userId) && request.resource.data.userId == userId;
+      allow update: if isExistingOwner(userId) && request.resource.data.userId == resource.data.userId;
+      allow delete: if isExistingOwner(userId);
+
+      /**
+       * @description Authorization for pages within a specific website project.
+       * @path /users/{userId}/websites/{websiteId}/pages/{pageId}
+       * @allow (get) User 'abc' reads a page from their own website.
+       * @deny (update) User 'abc' attempts to change the websiteId of an existing page.
+       * @principle Inherits ownership from the user path and ensures website relationship immutability.
+       */
+      match /pages/{pageId} {
+        allow get: if isOwner(userId);
+        allow list: if isOwner(userId);
+        allow create: if isOwner(userId) && request.resource.data.websiteId == websiteId;
+        allow update: if isExistingOwner(userId) && request.resource.data.websiteId == resource.data.websiteId;
+        allow delete: if isExistingOwner(userId);
+
+        /**
+         * @description Authorization for content elements within a specific page.
+         * @path /users/{userId}/websites/{websiteId}/pages/{pageId}/elements/{pageElementId}
+         * @allow (list) User 'abc' lists all elements for a page they own.
+         * @deny (create) User 'abc' creates an element with a pageId that doesn't match the path.
+         * @principle Deeply nested path-based security with relational validation.
+         */
+        match /elements/{pageElementId} {
+          allow get: if isOwner(userId);
+          allow list: if isOwner(userId);
+          allow create: if isOwner(userId) && request.resource.data.pageId == pageId;
+          allow update: if isExistingOwner(userId) && request.resource.data.pageId == resource.data.pageId;
+          allow delete: if isExistingOwner(userId);
+        }
+      }
+    }
+
+    /**
+     * @description Authorization for user-uploaded media assets.
+     * @path /users/{userId}/assets/{assetId}
+     * @allow (create) User 'abc' uploads an image asset to their own asset folder.
+     * @deny (delete) User 'xyz' attempts to delete an asset belonging to User 'abc'.
+     * @principle Enforces strict private ownership of uploaded assets.
+     */
+    match /users/{userId}/assets/{assetId} {
+      allow get: if isOwner(userId);
+      allow list: if isOwner(userId);
+      allow create: if isOwner(userId) && request.resource.data.userId == userId;
+      allow update: if isExistingOwner(userId) && request.resource.data.userId == resource.data.userId;
+      allow delete: if isExistingOwner(userId);
+    }
+  }
+}
