@@ -19,7 +19,7 @@ import { Checkbox } from '@/components/ui/checkbox';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 
 export default function Page() {
-  const [view, setView] = useState<'select' | 'undergrad' | 'graduated' | 'completed'>('select');
+  const [view, setView] = useState<'select' | 'undergrad' | 'graduated' | 'completed' | 'final'>('select');
   const [formData, setFormData] = useState({
     course: '',
     duration: '',
@@ -32,6 +32,26 @@ export default function Page() {
     e.preventDefault();
     setView('completed');
   };
+
+  // --- Final Empty Interface ---
+  if (view === 'final') {
+    return (
+      <main className="min-h-screen bg-white flex flex-col items-center justify-start p-4 md:p-8">
+        <div className="w-full max-w-2xl space-y-8 animate-in fade-in duration-500">
+          <Button 
+            variant="ghost" 
+            className="gap-2 text-slate-500 hover:text-slate-900" 
+            onClick={() => setView('completed')}
+          >
+            <ChevronLeft className="w-4 h-4" /> Back
+          </Button>
+          <div className="h-[60vh] flex flex-col items-center justify-center border-2 border-dashed border-slate-100 rounded-3xl">
+            <p className="text-slate-300 font-medium">Empty Interface</p>
+          </div>
+        </div>
+      </main>
+    );
+  }
 
   // --- Completed Interface (Success state) ---
   if (view === 'completed') {
@@ -46,7 +66,7 @@ export default function Page() {
             <ChevronLeft className="w-4 h-4" /> Back
           </Button>
 
-          <div className="flex flex-col items-center justify-center pt-20 text-center space-y-6">
+          <div className="flex flex-col items-center justify-center pt-20 text-center space-y-8">
             <div className="flex justify-center">
               <div className="w-20 h-20 rounded-full bg-primary/10 flex items-center justify-center text-primary">
                 <CheckCircle2 className="w-10 h-10" />
@@ -56,6 +76,9 @@ export default function Page() {
               <h1 className="text-3xl font-bold text-slate-900">Next Steps</h1>
               <p className="text-slate-500 text-lg">Your profile has been successfully captured. This interface is now ready for further content.</p>
             </div>
+            <Button size="lg" onClick={() => setView('final')} className="gap-2 px-10 h-12 shadow-lg shadow-primary/20">
+              Continue <ArrowRight className="w-4 h-4" />
+            </Button>
           </div>
         </div>
       </main>
