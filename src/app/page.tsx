@@ -8,13 +8,15 @@ import {
   ClipboardList,
   ChevronLeft,
   Building2,
-  Image as ImageIcon
+  Image as ImageIcon,
+  Search
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
+import { Checkbox } from '@/components/ui/checkbox';
 import Image from 'next/image';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 
@@ -24,7 +26,8 @@ export default function Page() {
     course: '',
     duration: '',
     gradYear: '',
-    company: ''
+    company: '',
+    isSearching: false
   });
 
   const handleFormSubmit = (e: React.FormEvent) => {
@@ -68,9 +71,31 @@ export default function Page() {
                     placeholder="e.g. Google, Microsoft, or your startup" 
                     className="h-12 border-slate-200 focus:ring-primary"
                     value={formData.company}
+                    disabled={formData.isSearching}
                     onChange={(e) => setFormData({...formData, company: e.target.value})}
                   />
                 </div>
+
+                <div className="flex items-center space-x-3 p-4 bg-slate-50 rounded-xl border border-slate-100">
+                  <Checkbox 
+                    id="searching" 
+                    checked={formData.isSearching}
+                    onCheckedChange={(checked) => setFormData({...formData, isSearching: checked as boolean, company: checked ? '' : formData.company})}
+                  />
+                  <div className="grid gap-1.5 leading-none">
+                    <label
+                      htmlFor="searching"
+                      className="text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70 flex items-center gap-2"
+                    >
+                      <Search className="w-3.5 h-3.5 text-slate-400" />
+                      Still searching for a job?
+                    </label>
+                    <p className="text-xs text-slate-500">
+                      Check this if you are currently in between roles or seeking new opportunities.
+                    </p>
+                  </div>
+                </div>
+
                 <div className="flex justify-end">
                   <Button type="submit" size="lg" className="px-8 h-12 gap-2 shadow-lg shadow-primary/20">
                     Save Profile <ArrowRight className="w-4 h-4" />
