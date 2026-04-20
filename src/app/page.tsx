@@ -1,10 +1,15 @@
+
 'use client';
 
 import { useEffect, useState } from 'react';
 import { Sparkles } from 'lucide-react';
+import Image from 'next/image';
+import { PlaceHolderImages } from '@/lib/placeholder-images';
 
 export default function WelcomePage() {
   const [crackers, setCrackers] = useState<{ id: number; top: string; left: string; delay: string; size: number }[]>([]);
+  
+  const jetImage = PlaceHolderImages.find(img => img.id === 'jet-background');
 
   useEffect(() => {
     // Generate random positions and sizes for "crackers" after hydration to avoid mismatches
@@ -20,11 +25,27 @@ export default function WelcomePage() {
 
   return (
     <main className="min-h-screen bg-slate-950 flex items-center justify-center p-4 overflow-hidden relative">
+      {/* Background Jet Image */}
+      {jetImage && (
+        <div className="absolute inset-0 z-0">
+          <Image
+            src={jetImage.imageUrl}
+            alt="Military Jet Background"
+            fill
+            className="object-cover opacity-40 grayscale-[0.5]"
+            priority
+            data-ai-hint={jetImage.imageHint}
+          />
+          {/* Vignette Overlay */}
+          <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-transparent to-slate-950 opacity-60" />
+        </div>
+      )}
+
       {/* Background Cracker Effects */}
       {crackers.map((cracker) => (
         <div
           key={cracker.id}
-          className="absolute text-yellow-400 animate-ping opacity-0"
+          className="absolute text-yellow-400 animate-ping opacity-0 z-10"
           style={{
             top: cracker.top,
             left: cracker.left,
@@ -38,14 +59,14 @@ export default function WelcomePage() {
       ))}
 
       {/* Main Text */}
-      <div className="relative z-10">
-        <h1 className="text-5xl md:text-7xl font-bold tracking-tight text-white text-center drop-shadow-[0_0_30px_rgba(255,255,255,0.5)] animate-in fade-in zoom-in duration-1000 uppercase leading-none">
+      <div className="relative z-20">
+        <h1 className="text-6xl md:text-8xl font-black tracking-tighter text-white text-center drop-shadow-[0_0_40px_rgba(255,255,255,0.4)] animate-in fade-in zoom-in duration-1000 uppercase italic">
           WELCOME
         </h1>
       </div>
       
       {/* Floating sparkles around the text */}
-      <div className="absolute inset-0 pointer-events-none">
+      <div className="absolute inset-0 pointer-events-none z-30">
         <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full h-full max-w-2xl max-h-2xl">
           <Sparkles className="absolute top-1/4 left-1/4 text-primary animate-bounce delay-100" size={48} />
           <Sparkles className="absolute top-3/4 right-1/4 text-accent animate-bounce delay-300" size={32} />

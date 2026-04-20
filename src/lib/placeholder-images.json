@@ -23,6 +23,12 @@
       "description": "Minimalist design aesthetic.",
       "imageUrl": "https://picsum.photos/seed/webcanvas4/800/600",
       "imageHint": "minimal architecture"
+    },
+    {
+      "id": "jet-background",
+      "description": "A sleek military jet in flight.",
+      "imageUrl": "https://picsum.photos/seed/jet1/1920/1080",
+      "imageHint": "fighter jet"
     }
   ]
 }
