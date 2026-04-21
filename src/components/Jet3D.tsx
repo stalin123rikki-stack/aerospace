@@ -9,6 +9,13 @@ import * as THREE from 'three';
 function JetMesh() {
   const group = useRef<THREE.Group>(null);
 
+  // We use useFrame to create a continuous 360 degree rotation
+  useFrame((state) => {
+    if (group.current) {
+      group.current.rotation.y += 0.01;
+    }
+  });
+
   return (
     <group ref={group}>
       <Float speed={2} rotationIntensity={0.5} floatIntensity={0.5}>
@@ -61,9 +68,9 @@ function JetMesh() {
 export function Jet3D() {
   return (
     <div className="w-full h-full min-h-[400px] bg-slate-900 rounded-3xl overflow-hidden relative border border-slate-800 shadow-2xl">
-      <div className="absolute top-4 left-4 z-10">
-        <h3 className="text-white font-bold text-lg">Interactive Jet Model</h3>
-        <p className="text-slate-400 text-xs">Drag to rotate • Scroll to zoom</p>
+      <div className="absolute top-6 left-6 z-10">
+        <h3 className="text-white font-black text-xl tracking-tight uppercase italic">F-16 Interactive</h3>
+        <p className="text-slate-400 text-xs">360° Automatic Rotation • Drag to Explore</p>
       </div>
       
       <Canvas shadows dpr={[1, 2]}>
@@ -72,8 +79,7 @@ export function Jet3D() {
           enablePan={false} 
           minDistance={3} 
           maxDistance={10}
-          autoRotate
-          autoRotateSpeed={0.5}
+          autoRotate={false} // We handle rotation in useFrame for more control
         />
         
         <ambientLight intensity={0.5} />

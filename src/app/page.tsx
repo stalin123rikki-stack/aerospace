@@ -1,3 +1,4 @@
+
 'use client';
 
 import React, { useState } from 'react';
@@ -17,8 +18,7 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Checkbox } from '@/components/ui/checkbox';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
-import Image from 'next/image';
-import { PlaceHolderImages } from '@/lib/placeholder-images';
+import { Jet3D } from '@/components/Jet3D';
 
 export default function Page() {
   const [view, setView] = useState<'select' | 'undergrad' | 'graduated' | 'completed' | 'final'>('select');
@@ -30,14 +30,12 @@ export default function Page() {
     isSearching: false
   });
 
-  const jetImage = PlaceHolderImages.find(img => img.id === 'jet-f16');
-
   const handleFormSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     setView('completed');
   };
 
-  // --- Final Interface with F-16 ---
+  // --- Final Interface with Rotating 3D Jet ---
   if (view === 'final') {
     return (
       <main className="min-h-screen bg-slate-950 flex flex-col items-center justify-start p-4 md:p-8">
@@ -52,31 +50,40 @@ export default function Page() {
             </Button>
           </div>
 
-          <div className="relative h-[70vh] w-full rounded-3xl overflow-hidden border border-slate-800 shadow-2xl bg-slate-900">
-            {jetImage ? (
-              <Image 
-                src={jetImage.imageUrl}
-                alt="F-16 Fighter Jet"
-                fill
-                className="object-cover"
-                priority
-                unoptimized
-                data-ai-hint="F-16 fighter"
-              />
-            ) : (
-              <div className="flex items-center justify-center h-full text-slate-500">
-                Image configuration missing
-              </div>
-            )}
-            <div className="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-transparent flex items-end p-8 md:p-12">
+          <div className="grid lg:grid-cols-3 gap-8 items-start">
+            <div className="lg:col-span-2 aspect-video lg:aspect-square">
+              <Jet3D />
+            </div>
+            
+            <div className="space-y-6 pt-4">
               <div className="space-y-2">
-                <h2 className="text-3xl md:text-4xl font-black text-white tracking-tighter uppercase italic">
+                <h2 className="text-4xl font-black text-white tracking-tighter uppercase italic">
                   Mission Ready
                 </h2>
-                <p className="text-slate-300 text-lg max-w-lg">
-                  Precision, power, and performance. Your profile is ready for deployment.
+                <div className="h-1 w-20 bg-primary rounded-full" />
+                <p className="text-slate-400 text-lg leading-relaxed">
+                  Precision, power, and performance. Your profile has been analyzed and synchronized for deployment.
                 </p>
               </div>
+
+              <div className="p-6 rounded-2xl bg-slate-900 border border-slate-800 space-y-4">
+                <div className="flex items-center gap-3 text-slate-300">
+                  <div className="w-8 h-8 rounded-lg bg-primary/10 flex items-center justify-center text-primary">
+                    <CheckCircle2 className="w-5 h-5" />
+                  </div>
+                  <span className="font-semibold">Profile Authenticated</span>
+                </div>
+                <div className="flex items-center gap-3 text-slate-300">
+                  <div className="w-8 h-8 rounded-lg bg-primary/10 flex items-center justify-center text-primary">
+                    <CheckCircle2 className="w-5 h-5" />
+                  </div>
+                  <span className="font-semibold">Career Pathway Locked</span>
+                </div>
+              </div>
+
+              <Button size="lg" className="w-full h-14 text-lg font-bold uppercase tracking-wider shadow-2xl shadow-primary/20">
+                Launch Dashboard
+              </Button>
             </div>
           </div>
         </div>
