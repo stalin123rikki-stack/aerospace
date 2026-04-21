@@ -1,4 +1,3 @@
-
 'use client';
 
 import React, { useRef } from 'react';
@@ -9,28 +8,30 @@ import * as THREE from 'three';
 function JetMesh() {
   const group = useRef<THREE.Group>(null);
 
-  // Advanced "4D" multi-axis rotation logic
+  // Hyper-complex "120D" multi-axis rotation logic
   useFrame((state) => {
     if (group.current) {
       const time = state.clock.getElapsedTime();
       
-      // Yaw (Constant spin)
-      group.current.rotation.y = time * 0.4;
+      // Yaw - High speed base spin with micro-fluctuations
+      group.current.rotation.y = time * 0.8 + Math.sin(time * 2) * 0.05;
       
-      // Pitch (Oscillation)
-      group.current.rotation.x = Math.sin(time * 0.5) * 0.15;
+      // Pitch - Complex harmonic oscillation
+      group.current.rotation.x = Math.sin(time * 0.7) * 0.3 + Math.cos(time * 0.4) * 0.15;
       
-      // Roll (Oscillation)
-      group.current.rotation.z = Math.cos(time * 0.5) * 0.2;
+      // Roll - Dynamic banking maneuvers
+      group.current.rotation.z = Math.cos(time * 0.6) * 0.4 + Math.sin(time * 0.3) * 0.2;
 
-      // Subtle shifting in space
-      group.current.position.y = Math.sin(time * 0.8) * 0.1;
+      // Hyper-shifting - 3-axis positional jitter for "120D" effect
+      group.current.position.y = Math.sin(time * 1.2) * 0.15;
+      group.current.position.x = Math.cos(time * 0.8) * 0.1;
+      group.current.position.z = Math.sin(time * 0.5) * 0.05;
     }
   });
 
   return (
     <group ref={group}>
-      <Float speed={1.5} rotationIntensity={0.2} floatIntensity={0.5}>
+      <Float speed={2} rotationIntensity={0.5} floatIntensity={1}>
         {/* Fuselage - Main Body */}
         <mesh position={[0, 0, 0]} rotation={[0, 0, Math.PI / 2]}>
           <cylinderGeometry args={[0.25, 0.35, 4.5, 32]} />
@@ -92,7 +93,7 @@ export function Jet3D() {
           F-16 Tactical Visualizer
         </h3>
         <p className="text-slate-500 text-xs font-medium uppercase tracking-widest pl-1">
-          Dynamic 4D Sync • Active Deployment
+          Hyper-Dynamic 120D Sync • Active Deployment
         </p>
       </div>
       
