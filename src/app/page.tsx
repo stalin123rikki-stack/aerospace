@@ -10,7 +10,8 @@ import {
   ChevronLeft,
   Building2,
   Search,
-  CheckCircle2
+  CheckCircle2,
+  Plane
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from '@/components/ui/card';
@@ -18,7 +19,8 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Checkbox } from '@/components/ui/checkbox';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
-import { Jet3D } from '@/components/Jet3D';
+import Image from 'next/image';
+import { PlaceHolderImages } from '@/lib/placeholder-images';
 
 export default function Page() {
   const [view, setView] = useState<'select' | 'undergrad' | 'graduated' | 'completed' | 'final'>('select');
@@ -30,12 +32,14 @@ export default function Page() {
     isSearching: false
   });
 
+  const jetImage = PlaceHolderImages.find(img => img.id === 'jet-f16')?.imageUrl || "https://media.defense.gov/2003/Feb/10/2000030393/-1/-1/0/010205-F-1631A-001.JPG";
+
   const handleFormSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     setView('completed');
   };
 
-  // --- Final Interface with Rotating 3D Jet ---
+  // --- Final Interface with Static Jet Image ---
   if (view === 'final') {
     return (
       <main className="min-h-screen bg-slate-950 flex flex-col items-center justify-start p-4 md:p-8">
@@ -51,8 +55,30 @@ export default function Page() {
           </div>
 
           <div className="grid lg:grid-cols-3 gap-8 items-start">
-            <div className="lg:col-span-2 aspect-video lg:aspect-square">
-              <Jet3D />
+            <div className="lg:col-span-2 aspect-video lg:aspect-square relative overflow-hidden rounded-3xl border border-slate-800 shadow-2xl bg-slate-900 group">
+               <div className="absolute top-8 left-8 z-10 space-y-1">
+                <h3 className="text-white font-black text-2xl tracking-tighter uppercase italic bg-primary/20 px-3 py-1 rounded-sm border-l-4 border-primary inline-block">
+                  Tactical Deployment
+                </h3>
+                <p className="text-slate-500 text-xs font-medium uppercase tracking-widest pl-1">
+                  Active Profile • Combat Ready
+                </p>
+              </div>
+              <Image 
+                src={jetImage}
+                alt="F-16 Fighting Falcon"
+                fill
+                className="object-cover transition-transform duration-700 group-hover:scale-110"
+                unoptimized
+                data-ai-hint="F-16 fighter"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-transparent" />
+              <div className="absolute bottom-8 left-8 right-8 flex items-center justify-between z-10">
+                <div className="flex gap-2">
+                  <div className="w-2 h-2 rounded-full bg-primary animate-pulse" />
+                  <span className="text-[10px] text-white/70 font-bold uppercase tracking-widest">System Online</span>
+                </div>
+              </div>
             </div>
             
             <div className="space-y-6 pt-4">
@@ -78,6 +104,12 @@ export default function Page() {
                     <CheckCircle2 className="w-5 h-5" />
                   </div>
                   <span className="font-semibold">Career Pathway Locked</span>
+                </div>
+                <div className="flex items-center gap-3 text-slate-300">
+                  <div className="w-8 h-8 rounded-lg bg-primary/10 flex items-center justify-center text-primary">
+                    <Plane className="w-5 h-5" />
+                  </div>
+                  <span className="font-semibold">Target Identified</span>
                 </div>
               </div>
 
