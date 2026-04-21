@@ -1,4 +1,3 @@
-
 'use client';
 
 import React, { useState } from 'react';
@@ -11,7 +10,8 @@ import {
   Building2,
   Search,
   CheckCircle2,
-  Plane
+  Plane,
+  ShieldAlert
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from '@/components/ui/card';
@@ -55,6 +55,10 @@ export default function Page() {
             >
               <ChevronLeft className="w-4 h-4" /> Back
             </Button>
+            <div className="flex items-center gap-2">
+              <ShieldAlert className="w-5 h-5 text-primary" />
+              <span className="text-white font-black uppercase italic tracking-tighter text-sm">Aerostrike System</span>
+            </div>
           </div>
 
           <div className="grid lg:grid-cols-3 gap-8 items-start">
@@ -296,6 +300,21 @@ export default function Page() {
   // --- Selection Interface ---
   return (
     <main className="min-h-screen bg-slate-950 flex flex-col items-center justify-center p-6 space-y-12">
+      <div className="text-center space-y-4 animate-in fade-in slide-in-from-top-4 duration-1000">
+        <div className="flex justify-center mb-2">
+          <div className="p-3 bg-primary/10 rounded-2xl border border-primary/20">
+            <ShieldAlert className="w-12 h-12 text-primary" />
+          </div>
+        </div>
+        <h1 className="text-5xl md:text-7xl font-black text-white tracking-tighter uppercase italic">
+          Aerostrike <span className="text-primary">System</span>
+        </h1>
+        <p className="text-slate-400 text-lg md:text-xl font-medium tracking-tight max-w-lg mx-auto">
+          Your Tactical Advantage in Aerospace Careers.
+        </p>
+        <div className="h-1 w-24 bg-primary mx-auto rounded-full mt-6" />
+      </div>
+
       <div className="w-full max-w-4xl grid md:grid-cols-2 gap-6 animate-in slide-in-from-bottom-8 duration-1000">
         <button 
           onClick={() => setView('graduated')}
