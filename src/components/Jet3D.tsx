@@ -9,29 +9,41 @@ import * as THREE from 'three';
 function JetMesh() {
   const group = useRef<THREE.Group>(null);
 
-  // Continuous 360 degree rotation
+  // Advanced "4D" multi-axis rotation logic
   useFrame((state) => {
     if (group.current) {
-      group.current.rotation.y += 0.01;
+      const time = state.clock.getElapsedTime();
+      
+      // Yaw (Constant spin)
+      group.current.rotation.y = time * 0.4;
+      
+      // Pitch (Oscillation)
+      group.current.rotation.x = Math.sin(time * 0.5) * 0.15;
+      
+      // Roll (Oscillation)
+      group.current.rotation.z = Math.cos(time * 0.5) * 0.2;
+
+      // Subtle shifting in space
+      group.current.position.y = Math.sin(time * 0.8) * 0.1;
     }
   });
 
   return (
     <group ref={group}>
-      <Float speed={2.5} rotationIntensity={0.4} floatIntensity={0.6}>
+      <Float speed={1.5} rotationIntensity={0.2} floatIntensity={0.5}>
         {/* Fuselage - Main Body */}
         <mesh position={[0, 0, 0]} rotation={[0, 0, Math.PI / 2]}>
           <cylinderGeometry args={[0.25, 0.35, 4.5, 32]} />
           <meshStandardMaterial color="#4a5568" metalness={0.8} roughness={0.2} />
         </mesh>
 
-        {/* Nose Cone - Radar/Front */}
+        {/* Nose Cone */}
         <mesh position={[2.7, 0, 0]} rotation={[0, 0, -Math.PI / 2]}>
           <coneGeometry args={[0.25, 1.2, 32]} />
           <meshStandardMaterial color="#2d3748" metalness={0.9} roughness={0.1} />
         </mesh>
 
-        {/* Cockpit Canopy */}
+        {/* Cockpit */}
         <mesh position={[1.4, 0.28, 0]} scale={[1.2, 0.8, 1]}>
           <sphereGeometry args={[0.22, 32, 32, 0, Math.PI * 2, 0, Math.PI / 2]} />
           <meshStandardMaterial 
@@ -44,34 +56,28 @@ function JetMesh() {
           />
         </mesh>
 
-        {/* Main Wings - Delta Shape Approximation */}
+        {/* Wings */}
         <mesh position={[-0.4, -0.05, 0]}>
           <boxGeometry args={[1.8, 0.04, 3.8]} />
           <meshStandardMaterial color="#718096" metalness={0.7} roughness={0.3} />
         </mesh>
         
-        {/* Horizontal Tail Stabilizers */}
+        {/* Horizontal Stabilizers */}
         <mesh position={[-1.9, -0.05, 0]}>
           <boxGeometry args={[0.9, 0.03, 1.8]} />
           <meshStandardMaterial color="#718096" metalness={0.7} roughness={0.3} />
         </mesh>
 
-        {/* Vertical Stabilizer (Tail Fin) */}
+        {/* Vertical Stabilizer */}
         <mesh position={[-1.9, 0.45, 0]} rotation={[0, 0, 0.15]}>
           <boxGeometry args={[0.7, 1, 0.05]} />
           <meshStandardMaterial color="#4a5568" metalness={0.7} roughness={0.3} />
         </mesh>
 
-        {/* Engine Nozzle / Exhaust */}
+        {/* Exhaust */}
         <mesh position={[-2.3, 0, 0]} rotation={[0, 0, Math.PI / 2]}>
           <cylinderGeometry args={[0.3, 0.32, 0.5, 32]} />
           <meshStandardMaterial color="#1a202c" metalness={1} roughness={0.4} />
-        </mesh>
-
-        {/* Engine Intake (Underbelly) */}
-        <mesh position={[0.8, -0.25, 0]} rotation={[0, 0, Math.PI / 2]}>
-          <boxGeometry args={[0.2, 1.5, 0.4]} />
-          <meshStandardMaterial color="#2d3748" metalness={0.8} roughness={0.5} />
         </mesh>
       </Float>
     </group>
@@ -86,7 +92,7 @@ export function Jet3D() {
           F-16 Tactical Visualizer
         </h3>
         <p className="text-slate-500 text-xs font-medium uppercase tracking-widest pl-1">
-          Synchronized 360° Rotation • Active Profile
+          Dynamic 4D Sync • Active Deployment
         </p>
       </div>
       
@@ -119,7 +125,7 @@ export function Jet3D() {
       
       <div className="absolute bottom-6 right-6 flex gap-2">
         <div className="w-2 h-2 rounded-full bg-primary animate-pulse" />
-        <span className="text-[10px] text-slate-500 font-bold uppercase tracking-widest">System Online</span>
+        <span className="text-[10px] text-slate-500 font-bold uppercase tracking-widest">Tracking Locked</span>
       </div>
     </div>
   );
