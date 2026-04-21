@@ -6,7 +6,7 @@ import { Canvas, useFrame } from '@react-three/fiber';
 import { OrbitControls, PerspectiveCamera, Html, Environment, Float } from '@react-three/drei';
 import * as THREE from 'three';
 import { cn } from '@/lib/utils';
-import { X, Info, Shield, Zap, Target, Activity } from 'lucide-react';
+import { X, Info, Shield, Zap, Target, Activity, Crosshair } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 
 // --- Part Specifications ---
@@ -56,13 +56,13 @@ function F16Model({ onSelectPart }: { onSelectPart: (part: string) => void }) {
 
   return (
     <group ref={group}>
-      {/* Fuselage - Main Body (Bright tactical grey) */}
+      {/* Fuselage - Main Body */}
       <mesh position={[0.5, 0, 0]} rotation={[0, 0, Math.PI / 2]}>
         <cylinderGeometry args={[0.35, 0.4, 3, 32]} />
-        <meshStandardMaterial color="#f1f5f9" metalness={0.8} roughness={0.1} />
+        <meshStandardMaterial color="#cbd5e1" metalness={0.9} roughness={0.1} />
       </mesh>
 
-      {/* Nose Section - Integrated Radome */}
+      {/* Nose Section */}
       <group position={[-1, 0, 0]}>
         <mesh position={[-0.9, 0, 0]} scale={[2.8, 1, 1]}>
           <sphereGeometry args={[0.16, 32, 32]} />
@@ -70,51 +70,51 @@ function F16Model({ onSelectPart }: { onSelectPart: (part: string) => void }) {
         </mesh>
         <mesh position={[-0.3, 0, 0]} rotation={[0, 0, -Math.PI / 2]}>
           <cylinderGeometry args={[0.35, 0.16, 1.2, 32]} />
-          <meshStandardMaterial color="#f1f5f9" metalness={0.8} />
+          <meshStandardMaterial color="#cbd5e1" metalness={0.9} />
         </mesh>
       </group>
 
       {/* Cockpit Canopy */}
       <mesh position={[-0.8, 0.28, 0]} scale={[1.4, 0.55, 0.65]}>
         <sphereGeometry args={[0.4, 32, 32]} />
-        <meshStandardMaterial color="#38bdf8" transparent opacity={0.6} metalness={1} roughness={0} />
+        <meshStandardMaterial color="#0ea5e9" transparent opacity={0.5} metalness={1} roughness={0} />
       </mesh>
 
       {/* Wings */}
       <mesh position={[0.8, -0.05, 0]} scale={[1.8, 0.04, 4.2]}>
         <boxGeometry args={[1, 1, 1]} />
-        <meshStandardMaterial color="#f1f5f9" metalness={0.8} roughness={0.1} />
+        <meshStandardMaterial color="#cbd5e1" metalness={0.9} roughness={0.1} />
       </mesh>
 
       {/* Horizontal Stabilizers */}
       <mesh position={[2.2, -0.05, 0]} scale={[0.9, 0.02, 2.2]}>
         <boxGeometry args={[1, 1, 1]} />
-        <meshStandardMaterial color="#f1f5f9" metalness={0.8} />
+        <meshStandardMaterial color="#cbd5e1" metalness={0.9} />
       </mesh>
 
       {/* Vertical Stabilizer */}
       <mesh position={[2.1, 0.6, 0]} rotation={[0.3, 0, 0]} scale={[0.8, 1.3, 0.04]}>
         <boxGeometry args={[1, 1, 1]} />
-        <meshStandardMaterial color="#f1f5f9" metalness={0.8} />
+        <meshStandardMaterial color="#cbd5e1" metalness={0.9} />
       </mesh>
 
       {/* Engine Exhaust Nozzle */}
       <mesh position={[2.4, 0, 0]} rotation={[0, 0, Math.PI / 2]}>
         <cylinderGeometry args={[0.38, 0.32, 0.6, 32]} />
-        <meshStandardMaterial color="#1e293b" metalness={1} roughness={0.5} />
+        <meshStandardMaterial color="#0f172a" metalness={1} roughness={0.5} />
       </mesh>
 
       {/* Small HUD Labels */}
-      <Label position={[-1.8, 0.2, 0]} text="RADOME" onClick={() => onSelectPart('RADOME')} />
-      <Label position={[-0.8, 0.6, 0]} text="CANOPY" onClick={() => onSelectPart('CANOPY')} />
-      <Label position={[0.8, 0.1, 1.8]} text="AIRFOIL" onClick={() => onSelectPart('AIRFOIL')} />
-      <Label position={[2.1, 1.3, 0]} text="STABILIZER" onClick={() => onSelectPart('STABILIZER')} />
-      <Label position={[2.6, 0, 0]} text="THRUST" onClick={() => onSelectPart('THRUST')} />
+      <HUDLabel position={[-1.8, 0.1, 0]} text="RAD" onClick={() => onSelectPart('RADOME')} />
+      <HUDLabel position={[-0.8, 0.6, 0]} text="CPT" onClick={() => onSelectPart('CANOPY')} />
+      <HUDLabel position={[0.8, 0.1, 1.8]} text="WNG" onClick={() => onSelectPart('AIRFOIL')} />
+      <HUDLabel position={[2.1, 1.3, 0]} text="STB" onClick={() => onSelectPart('STABILIZER')} />
+      <HUDLabel position={[2.6, 0, 0]} text="ENG" onClick={() => onSelectPart('THRUST')} />
     </group>
   );
 }
 
-function Label({ position, text, onClick }: { position: [number, number, number]; text: string; onClick: () => void }) {
+function HUDLabel({ position, text, onClick }: { position: [number, number, number]; text: string; onClick: () => void }) {
   return (
     <Html position={position} center distanceFactor={10}>
       <button 
@@ -122,11 +122,23 @@ function Label({ position, text, onClick }: { position: [number, number, number]
           e.stopPropagation();
           onClick();
         }}
-        className="flex flex-col items-center group cursor-pointer"
+        className="relative group cursor-pointer p-2 flex flex-col items-center gap-1"
       >
-        <div className="w-[1px] h-1.5 bg-primary/80 mb-0.5 group-hover:h-3 transition-all" />
-        <div className="whitespace-nowrap bg-slate-950/95 border border-primary/40 text-white text-[5px] font-bold uppercase tracking-[0.15em] px-1 py-0.5 rounded-sm shadow-xl group-hover:bg-primary group-hover:text-black transition-colors">
-          {text}
+        {/* Connection Line */}
+        <div className="absolute -top-4 left-1/2 w-[1px] h-4 bg-primary/40 group-hover:bg-primary transition-colors" />
+        
+        {/* HUD Box */}
+        <div className="relative bg-slate-950/80 border border-primary/20 backdrop-blur-sm px-2 py-0.5 group-hover:border-primary group-hover:bg-primary/20 transition-all">
+          {/* Brackets */}
+          <div className="absolute -top-1 -left-1 w-1.5 h-1.5 border-t border-l border-primary opacity-60 group-hover:opacity-100" />
+          <div className="absolute -top-1 -right-1 w-1.5 h-1.5 border-t border-r border-primary opacity-60 group-hover:opacity-100" />
+          <div className="absolute -bottom-1 -left-1 w-1.5 h-1.5 border-b border-l border-primary opacity-60 group-hover:opacity-100" />
+          <div className="absolute -bottom-1 -right-1 w-1.5 h-1.5 border-b border-r border-primary opacity-60 group-hover:opacity-100" />
+          
+          <span className="text-[7px] font-mono text-primary font-bold tracking-[0.2em] flex items-center gap-1">
+            <Crosshair className="w-2 h-2 animate-pulse" />
+            {text}
+          </span>
         </div>
       </button>
     </Html>
@@ -142,44 +154,53 @@ export function Jet3D() {
     <div className="w-full h-full min-h-[500px] bg-slate-950 rounded-3xl overflow-hidden relative border border-slate-800 shadow-2xl group">
       {/* HUD Header */}
       <div className="absolute top-6 left-6 z-20 space-y-1 pointer-events-none">
-        <h3 className="text-white font-black text-xl tracking-tighter uppercase italic bg-primary/10 px-2 py-0.5 rounded-sm border-l-2 border-primary inline-block">
-          F-16 PRECISION RENDER
-        </h3>
-        <p className="text-slate-500 text-[8px] font-bold uppercase tracking-[0.2em] pl-1">
-          Tactical Component Analysis
+        <div className="flex items-center gap-2">
+          <div className="w-1.5 h-1.5 rounded-full bg-primary animate-ping" />
+          <h3 className="text-white font-black text-xl tracking-tighter uppercase italic">
+            AERO<span className="text-primary">STRIKE</span> HUD
+          </h3>
+        </div>
+        <p className="text-slate-500 text-[8px] font-bold uppercase tracking-[0.3em] pl-1">
+          System Diagnostics / Active
         </p>
       </div>
 
       {/* Details Interface Overlay */}
       {detail && (
-        <div className="absolute top-6 right-6 z-30 w-64 bg-slate-900/95 backdrop-blur-md border border-slate-800 rounded-xl p-5 shadow-2xl animate-in fade-in slide-in-from-right-4">
-          <div className="flex justify-between items-start mb-4">
-            <div className="p-2 bg-primary/10 rounded-lg">
-              {detail.icon}
+        <div className="absolute top-6 right-6 z-30 w-72 bg-slate-900/90 backdrop-blur-xl border border-primary/20 rounded-lg p-6 shadow-[0_0_50px_-12px_rgba(0,0,0,0.5)] animate-in fade-in zoom-in-95 duration-200">
+          <div className="flex justify-between items-start mb-6">
+            <div className="space-y-1">
+              <div className="flex items-center gap-2 text-primary">
+                {detail.icon}
+                <span className="text-[10px] font-mono font-bold uppercase tracking-widest">{selectedPart}</span>
+              </div>
+              <h3 className="text-xl font-black text-white leading-tight uppercase italic">{detail.title}</h3>
             </div>
             <Button 
               variant="ghost" 
               size="icon" 
-              className="h-6 w-6 text-slate-400 hover:text-white"
+              className="h-8 w-8 text-slate-400 hover:text-white hover:bg-slate-800"
               onClick={() => setSelectedPart(null)}
             >
-              <X className="w-4 h-4" />
+              <X className="w-5 h-5" />
             </Button>
           </div>
           
-          <div className="space-y-4">
-            <div>
-              <h4 className="text-xs font-black text-primary uppercase tracking-tighter mb-1">{selectedPart}</h4>
-              <h3 className="text-lg font-bold text-white leading-tight">{detail.title}</h3>
+          <div className="space-y-6">
+            <div className="p-3 bg-primary/5 rounded border border-primary/10">
+              <p className="text-slate-300 text-xs leading-relaxed font-medium">{detail.desc}</p>
             </div>
-            <p className="text-slate-400 text-xs leading-relaxed">{detail.desc}</p>
-            <div className="pt-4 border-t border-slate-800">
-              <h5 className="text-[10px] font-bold text-slate-500 uppercase tracking-widest mb-2">Technical Specs</h5>
-              <ul className="space-y-1.5">
+            
+            <div className="space-y-3">
+              <h5 className="text-[10px] font-bold text-primary uppercase tracking-[0.2em] flex items-center gap-2">
+                <Activity className="w-3 h-3" />
+                Live Telemetry
+              </h5>
+              <ul className="space-y-2">
                 {detail.specs.map((spec, i) => (
-                  <li key={i} className="text-[10px] text-slate-300 flex items-center gap-2">
-                    <div className="w-1 h-1 bg-primary rounded-full" />
-                    {spec}
+                  <li key={i} className="text-[10px] text-slate-400 font-mono flex items-center justify-between border-b border-slate-800 pb-1.5">
+                    <span className="text-slate-500">{spec.split(':')[0]}</span>
+                    <span className="text-slate-200">{spec.split(':')[1]}</span>
                   </li>
                 ))}
               </ul>
@@ -189,34 +210,43 @@ export function Jet3D() {
       )}
 
       <Canvas shadows>
-        <PerspectiveCamera makeDefault position={[-6, 2, 6]} fov={30} />
+        <PerspectiveCamera makeDefault position={[-5, 2, 5]} fov={30} />
         <OrbitControls 
           enablePan={false} 
           enableZoom={true} 
           minDistance={4} 
-          maxDistance={15}
+          maxDistance={12}
           autoRotate={!selectedPart}
-          autoRotateSpeed={0.6}
+          autoRotateSpeed={0.8}
         />
         
-        <ambientLight intensity={1.5} />
-        <directionalLight position={[15, 15, 15]} intensity={3} castShadow />
-        <pointLight position={[-10, 5, 10]} intensity={2.5} color="#ffffff" />
+        {/* Tactical Lighting */}
+        <ambientLight intensity={0.5} />
+        <spotLight position={[10, 10, 10]} angle={0.15} penumbra={1} intensity={2} color="#ffffff" castShadow />
+        <pointLight position={[-5, 5, -5]} intensity={1.5} color="#0ea5e9" />
+        <directionalLight position={[0, 10, 0]} intensity={1} color="#ffffff" />
         
         <Suspense fallback={null}>
-          <Float speed={1.5} rotationIntensity={0.2} floatIntensity={0.3}>
+          <Float speed={2} rotationIntensity={0.3} floatIntensity={0.5}>
             <F16Model onSelectPart={setSelectedPart} />
           </Float>
-          <Environment preset="night" />
+          <Environment preset="city" />
         </Suspense>
 
-        <gridHelper args={[20, 50, 0x1e293b, 0x0f172a]} position={[0, -2, 0]} />
+        {/* HUD Grid */}
+        <gridHelper args={[20, 40, 0x334155, 0x1e293b]} position={[0, -2, 0]} />
       </Canvas>
 
       {/* Interaction Hint */}
       {!selectedPart && (
-        <div className="absolute bottom-6 left-1/2 -translate-x-1/2 z-20 pointer-events-none text-[8px] text-slate-500 font-bold uppercase tracking-[0.3em] animate-pulse">
-          Select label to view system details
+        <div className="absolute bottom-10 left-1/2 -translate-x-1/2 z-20 pointer-events-none flex flex-col items-center gap-3">
+          <div className="text-[8px] text-primary font-bold uppercase tracking-[0.4em] animate-pulse">
+            Engage HUD labels to inspect modules
+          </div>
+          <div className="flex gap-4">
+            <div className="h-[1px] w-12 bg-gradient-to-r from-transparent to-primary/40" />
+            <div className="h-[1px] w-12 bg-gradient-to-l from-transparent to-primary/40" />
+          </div>
         </div>
       )}
 
@@ -224,16 +254,22 @@ export function Jet3D() {
       <div className="absolute bottom-6 left-6 right-6 flex justify-between items-end z-20 pointer-events-none">
         <div className="space-y-2">
           <div className="flex gap-2 items-center">
-            <div className="w-1.5 h-1.5 rounded-full bg-primary" />
-            <span className="text-[8px] text-slate-400 font-bold uppercase tracking-widest">Diagnostic Mode: ACTIVE</span>
+            <div className="w-1.5 h-1.5 rounded-full bg-green-500 shadow-[0_0_8px_rgba(34,197,94,0.6)]" />
+            <span className="text-[9px] text-slate-400 font-mono tracking-widest uppercase">System: Nominal</span>
           </div>
-          <div className="font-mono text-[8px] text-slate-500 bg-slate-900/60 p-1.5 rounded border border-slate-800 backdrop-blur-sm">
-            SERIAL_NUM: 84-1234_BLOCK_50
+          <div className="font-mono text-[9px] text-slate-600 tracking-tighter">
+            COORD_X: 34.0522 N | COORD_Y: 118.2437 W
           </div>
+        </div>
+        <div className="text-right space-y-1">
+          <div className="text-[8px] text-slate-500 font-bold uppercase tracking-widest">Frame Analysis</div>
+          <div className="text-[12px] text-white font-mono font-black italic tracking-tighter">F16-V_BLOCK_70</div>
         </div>
       </div>
 
-      <div className="absolute inset-0 opacity-[0.03] pointer-events-none bg-[linear-gradient(to_right,#80808012_1px,transparent_1px),linear-gradient(to_bottom,#80808012_1px,transparent_1px)] bg-[size:25px_25px]" />
+      {/* Grid Overlay */}
+      <div className="absolute inset-0 opacity-[0.05] pointer-events-none bg-[radial-gradient(#ffffff_1px,transparent_1px)] [background-size:20px_20px]" />
     </div>
   );
 }
+
