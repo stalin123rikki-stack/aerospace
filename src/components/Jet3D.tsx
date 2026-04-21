@@ -21,7 +21,7 @@ function F16Model() {
 
   return (
     <group ref={group}>
-      {/* Fuselage */}
+      {/* Fuselage - Main Body */}
       <mesh position={[0, 0, 0]} rotation={[0, 0, Math.PI / 2]}>
         <cylinderGeometry args={[0.3, 0.4, 4, 16]} />
         <meshStandardMaterial color="#64748b" metalness={0.9} roughness={0.1} />
@@ -39,14 +39,14 @@ function F16Model() {
         <meshStandardMaterial color="#38bdf8" transparent opacity={0.6} metalness={1} roughness={0} />
       </mesh>
 
-      {/* Wings */}
+      {/* Wings - Delta Shape */}
       <mesh position={[0.5, -0.1, 0]} scale={[1.5, 0.05, 4.5]}>
         <boxGeometry args={[1, 1, 1]} />
         <meshStandardMaterial color="#64748b" metalness={0.9} roughness={0.1} />
       </mesh>
 
       {/* Horizontal Stabilizers (Tail Wings) */}
-      <mesh position={[1.6, -0.1, 0]} scale={[0.8, 0.03, 2]}>
+      <mesh position={ [1.6, -0.1, 0] } scale={[0.8, 0.03, 2]}>
         <boxGeometry args={[1, 1, 1]} />
         <meshStandardMaterial color="#64748b" metalness={0.9} />
       </mesh>
