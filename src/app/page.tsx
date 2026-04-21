@@ -18,6 +18,8 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Checkbox } from '@/components/ui/checkbox';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
+import Image from 'next/image';
+import { PlaceHolderImages } from '@/lib/placeholder-images';
 
 export default function Page() {
   const [view, setView] = useState<'select' | 'undergrad' | 'graduated' | 'completed' | 'final'>('select');
@@ -29,28 +31,49 @@ export default function Page() {
     isSearching: false
   });
 
+  const jetImage = PlaceHolderImages.find(img => img.id === 'jet-f16');
+
   const handleFormSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     setView('completed');
   };
 
-  // --- Final Empty Interface ---
+  // --- Final Interface with F-16 ---
   if (view === 'final') {
     return (
-      <main className="min-h-screen bg-slate-50 flex flex-col items-center justify-start p-4 md:p-8">
-        <div className="w-full max-w-4xl space-y-8 animate-in fade-in duration-700">
+      <main className="min-h-screen bg-slate-950 flex flex-col items-center justify-start p-4 md:p-8">
+        <div className="w-full max-w-5xl space-y-8 animate-in fade-in duration-700">
           <div className="flex items-center justify-between">
             <Button 
               variant="ghost" 
-              className="gap-2 text-slate-500 hover:text-slate-900" 
+              className="gap-2 text-slate-400 hover:text-white hover:bg-slate-800" 
               onClick={() => setView('completed')}
             >
               <ChevronLeft className="w-4 h-4" /> Back
             </Button>
           </div>
 
-          <div className="h-[60vh] w-full border-2 border-dashed border-slate-200 rounded-3xl flex items-center justify-center text-slate-400">
-            <p className="text-lg font-medium">Empty Workspace</p>
+          <div className="relative h-[70vh] w-full rounded-3xl overflow-hidden border border-slate-800 shadow-2xl">
+            {jetImage && (
+              <Image 
+                src={jetImage.imageUrl}
+                alt="F-16 Fighter Jet"
+                fill
+                className="object-cover"
+                priority
+                data-ai-hint="F-16 fighter"
+              />
+            )}
+            <div className="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-transparent flex items-end p-8 md:p-12">
+              <div className="space-y-2">
+                <h2 className="text-3xl md:text-4xl font-black text-white tracking-tighter uppercase italic">
+                  Mission Ready
+                </h2>
+                <p className="text-slate-300 text-lg max-w-lg">
+                  Precision, power, and performance. Your profile is ready for deployment.
+                </p>
+              </div>
+            </div>
           </div>
         </div>
       </main>

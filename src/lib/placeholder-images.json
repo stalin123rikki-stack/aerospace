@@ -25,10 +25,10 @@
       "imageHint": "minimal architecture"
     },
     {
-      "id": "jet-background",
-      "description": "A sleek military jet in flight.",
-      "imageUrl": "https://picsum.photos/seed/jet1/1920/1080",
-      "imageHint": "fighter jet"
+      "id": "jet-f16",
+      "description": "A powerful F-16 Fighting Falcon in flight.",
+      "imageUrl": "https://picsum.photos/seed/f16jet/1200/800",
+      "imageHint": "F-16 fighter"
     }
   ]
 }
