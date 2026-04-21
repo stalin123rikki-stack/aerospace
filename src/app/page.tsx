@@ -36,6 +36,12 @@ export default function Page() {
     setView('completed');
   };
 
+  const isUndergradValid = formData.course.trim() !== '' && 
+                          formData.duration !== '' && 
+                          formData.gradYear.trim() !== '';
+
+  const isGradValid = formData.isSearching || formData.company.trim() !== '';
+
   // --- Final Interface with 3D Jet ---
   if (view === 'final') {
     return (
@@ -185,7 +191,12 @@ export default function Page() {
                 </div>
 
                 <div className="flex justify-end pt-4">
-                  <Button type="submit" size="lg" className="px-8 h-12 gap-2 shadow-lg shadow-primary/20">
+                  <Button 
+                    type="submit" 
+                    size="lg" 
+                    className="px-8 h-12 gap-2 shadow-lg shadow-primary/20"
+                    disabled={!isGradValid}
+                  >
                     Save Profile <ArrowRight className="w-4 h-4" />
                   </Button>
                 </div>
@@ -265,7 +276,12 @@ export default function Page() {
                 </div>
 
                 <div className="pt-4 border-t border-slate-100 flex justify-end">
-                  <Button type="submit" size="lg" className="px-8 h-12 gap-2 shadow-lg shadow-primary/20">
+                  <Button 
+                    type="submit" 
+                    size="lg" 
+                    className="px-8 h-12 gap-2 shadow-lg shadow-primary/20"
+                    disabled={!isUndergradValid}
+                  >
                     Complete Profile <ArrowRight className="w-4 h-4" />
                   </Button>
                 </div>
