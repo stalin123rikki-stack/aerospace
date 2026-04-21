@@ -1,182 +1,161 @@
 
 'use client';
 
-import React, { useState, useRef, useEffect } from 'react';
-import Image from 'next/image';
+import React, { Suspense, useRef } from 'react';
+import { Canvas, useFrame } from '@react-three/fiber';
+import { OrbitControls, PerspectiveCamera, Html, Environment, Float } from '@react-three/drei';
+import * as THREE from 'three';
 import { cn } from '@/lib/utils';
 
-interface Label {
-  id: string;
-  text: string;
-  x: number; // Percentage from left
-  y: number; // Percentage from top
-}
+// --- Procedural Jet Component ---
+function F16Model() {
+  const group = useRef<THREE.Group>(null);
 
-const JET_LABELS: Label[] = [
-  { id: 'cockpit', text: 'Cockpit', x: 42, y: 35 },
-  { id: 'intake', text: 'Air Intake', x: 45, y: 55 },
-  { id: 'wing', text: 'Wing', x: 65, y: 45 },
-  { id: 'tail', text: 'Tail Fin', x: 82, y: 15 },
-  { id: 'nozzle', text: 'Engine Exhaust', x: 92, y: 38 },
-  { id: 'fuselage', text: 'Fuselage', x: 55, y: 38 },
-  { id: 'gear', text: 'Landing Gear Bay', x: 48, y: 65 },
-  { id: 'pylons', text: 'Hardpoints', x: 70, y: 60 },
-];
-
-export function Jet3D() {
-  const [rotation, setRotation] = useState(0);
-  const [targetRotation, setTargetRotation] = useState(0);
-  const [hintVisible, setHintVisible] = useState(true);
-  const containerRef = useRef<HTMLDivElement>(null);
-  const rafRef = useRef<number>(null);
-
-  // Smooth rotation logic using lerp (linear interpolation)
-  useEffect(() => {
-    const animate = () => {
-      setRotation((prev) => {
-        const diff = targetRotation - prev;
-        // If the gap is small, snap to target
-        if (Math.abs(diff) < 0.01) return targetRotation;
-        return prev + diff * 0.1; // Smoothness factor
-      });
-      rafRef.current = requestAnimationFrame(animate);
-    };
-    rafRef.current = requestAnimationFrame(animate);
-    return () => {
-      if (rafRef.current) cancelAnimationFrame(rafRef.current);
-    };
-  }, [targetRotation]);
-
-  // Handle Mouse and Touch Interactions
-  const handleInteraction = (clientX: number) => {
-    if (!containerRef.current) return;
-    const rect = containerRef.current.getBoundingClientRect();
-    const x = clientX - rect.left;
-    const percentage = x / rect.width;
-    // Map 0-1 percentage to 0-360 degrees
-    setTargetRotation(percentage * 360);
-  };
-
-  const onMouseMove = (e: React.MouseEvent) => handleInteraction(e.clientX);
-  const onTouchMove = (e: React.TouchEvent) => handleInteraction(e.touches[0].clientX);
-
-  // Initial Hint Timer
-  useEffect(() => {
-    const timer = setTimeout(() => setHintVisible(false), 3000);
-    return () => clearTimeout(timer);
-  }, []);
-
-  // Calculate perspective variables
-  const normalizedRotation = ((rotation % 360) + 360) % 360;
-  // Determine if we are looking at the "back" of the image (simulated)
-  const isBackView = normalizedRotation > 90 && normalizedRotation < 270;
-  // Calculate a "squish" factor to simulate 3D depth as it rotates
-  const squish = Math.abs(Math.cos((rotation * Math.PI) / 180));
-  const scaleX = squish * 0.7 + 0.3; // Maintain some visibility even at edge-on angles
+  // Subtle breathing animation
+  useFrame((state) => {
+    if (group.current) {
+      group.current.rotation.y = Math.sin(state.clock.elapsedTime * 0.5) * 0.1;
+      group.current.rotation.z = Math.sin(state.clock.elapsedTime * 0.3) * 0.05;
+    }
+  });
 
   return (
-    <div 
-      ref={containerRef}
-      className="w-full h-full min-h-[500px] bg-slate-950 rounded-3xl overflow-hidden relative border border-slate-800 shadow-2xl cursor-ew-resize group"
-      onMouseMove={onMouseMove}
-      onTouchMove={onTouchMove}
-    >
+    <group ref={group}>
+      {/* Fuselage */}
+      <mesh position={[0, 0, 0]} rotation={[0, 0, Math.PI / 2]}>
+        <cylinderGeometry args={[0.3, 0.4, 4, 16]} />
+        <meshStandardMaterial color="#4a5568" metalness={0.8} roughness={0.2} />
+      </mesh>
+
+      {/* Nose Cone */}
+      <mesh position={[-2.5, 0, 0]} rotation={[0, 0, -Math.PI / 2]}>
+        <coneGeometry args={[0.3, 1, 16]} />
+        <meshStandardMaterial color="#2d3748" metalness={0.6} />
+      </mesh>
+
+      {/* Cockpit Canopy */}
+      <mesh position={[-1.2, 0.25, 0]} scale={[1.2, 0.5, 0.6]}>
+        <sphereGeometry args={[0.5, 32, 32]} />
+        <meshStandardMaterial color="#1a365d" transparent opacity={0.7} metalness={1} roughness={0} />
+      </mesh>
+
+      {/* Wings */}
+      <mesh position={[0.5, -0.1, 0]} scale={[1.5, 0.05, 4.5]}>
+        <boxGeometry args={[1, 1, 1]} />
+        <meshStandardMaterial color="#4a5568" metalness={0.8} roughness={0.2} />
+      </mesh>
+
+      {/* Horizontal Stabilizers (Tail Wings) */}
+      <mesh position={[1.6, -0.1, 0]} scale={[0.8, 0.03, 2]}>
+        <boxGeometry args={[1, 1, 1]} />
+        <meshStandardMaterial color="#4a5568" metalness={0.8} />
+      </mesh>
+
+      {/* Vertical Stabilizer (Tail Fin) */}
+      <mesh position={[1.6, 0.5, 0]} rotation={[0.4, 0, 0]} scale={[0.8, 1.2, 0.05]}>
+        <boxGeometry args={[1, 1, 1]} />
+        <meshStandardMaterial color="#4a5568" metalness={0.8} />
+      </mesh>
+
+      {/* Engine Exhaust */}
+      <mesh position={[2, 0, 0]} rotation={[0, 0, Math.PI / 2]}>
+        <cylinderGeometry args={[0.35, 0.3, 0.5, 16]} />
+        <meshStandardMaterial color="#1a202c" metalness={1} roughness={0.5} />
+      </mesh>
+
+      {/* Air Intake (Underneath) */}
+      <mesh position={[-0.8, -0.3, 0]} rotation={[0, 0, Math.PI / 2]}>
+        <boxGeometry args={[0.2, 0.6, 0.5]} />
+        <meshStandardMaterial color="#1a202c" />
+      </mesh>
+
+      {/* 3D Labels */}
+      <Label position={[-1.2, 0.8, 0]} text="Cockpit" />
+      <Label position={[-0.8, -0.6, 0]} text="Air Intake" />
+      <Label position={[0.5, 0.1, 2]} text="Main Wing" />
+      <Label position={[1.6, 1.5, 0]} text="Tail Fin" />
+      <Label position={[2.5, 0, 0]} text="Engine Exhaust" />
+      <Label position={[0, -0.5, 0]} text="Fuselage" />
+      <Label position={[0, -0.4, 0.8]} text="Hardpoints" />
+      <Label position={[-0.2, -0.5, 0]} text="Landing Gear Bay" />
+    </group>
+  );
+}
+
+function Label({ position, text }: { position: [number, number, number]; text: string }) {
+  return (
+    <Html position={position} center distanceFactor={10}>
+      <div className="flex flex-col items-center">
+        <div className="w-px h-8 bg-primary/40 mb-1" />
+        <div className="whitespace-nowrap bg-slate-900/90 border border-primary/50 text-white text-[10px] font-black uppercase tracking-wider px-3 py-1.5 rounded shadow-[0_0_20px_rgba(var(--primary),0.2)]">
+          <span className="text-primary mr-2 font-mono">▸</span>
+          {text}
+        </div>
+      </div>
+    </Html>
+  );
+}
+
+export function Jet3D() {
+  return (
+    <div className="w-full h-full min-h-[500px] bg-slate-950 rounded-3xl overflow-hidden relative border border-slate-800 shadow-2xl group">
       {/* HUD Header */}
       <div className="absolute top-8 left-8 z-20 space-y-1 pointer-events-none">
         <h3 className="text-white font-black text-2xl tracking-tighter uppercase italic bg-primary/20 px-3 py-1 rounded-sm border-l-4 border-primary inline-block">
           Tactical Visualizer
         </h3>
         <p className="text-slate-500 text-[10px] font-bold uppercase tracking-[0.2em] pl-1">
-          F-16 System Diagnostics // Active
+          F-16 System 3D // Active
         </p>
       </div>
 
-      {/* Interaction Hint */}
-      <div 
-        className={cn(
-          "absolute inset-0 flex items-center justify-center transition-opacity duration-1000 z-10 pointer-events-none",
-          hintVisible ? "opacity-100" : "opacity-0"
-        )}
-      >
-        <div className="bg-black/60 backdrop-blur-md border border-primary/30 px-6 py-3 rounded-full">
-          <p className="text-primary font-bold uppercase tracking-widest text-xs">
-            Move cursor to rotate
-          </p>
-        </div>
-      </div>
+      <Canvas shadows>
+        <PerspectiveCamera makeDefault position={[-5, 2, 5]} fov={40} />
+        <OrbitControls 
+          enablePan={false} 
+          enableZoom={true} 
+          minDistance={4} 
+          maxDistance={10}
+          autoRotate
+          autoRotateSpeed={1}
+        />
+        
+        <ambientLight intensity={0.5} />
+        <pointLight position={[10, 10, 10]} intensity={1.5} castShadow />
+        <spotLight position={[-10, 10, 10]} angle={0.15} penumbra={1} intensity={1} />
+        
+        <Suspense fallback={null}>
+          <Float speed={2} rotationIntensity={0.5} floatIntensity={0.5}>
+            <F16Model />
+          </Float>
+          <Environment preset="night" />
+        </Suspense>
 
-      {/* Main Jet Container */}
-      <div className="absolute inset-0 flex items-center justify-center p-12 overflow-hidden [perspective:1200px]">
-        <div 
-          className="relative w-full max-w-4xl aspect-video transition-transform duration-75"
-          style={{ 
-            transform: `rotateY(${rotation}deg) scaleX(${scaleX})`,
-            transformStyle: 'preserve-3d'
-          }}
-        >
-          <Image
-            src="https://media.defense.gov/2003/Feb/10/2000030393/-1/-1/0/010205-F-1631A-001.JPG"
-            alt="F-16 Fighting Falcon"
-            fill
-            unoptimized
-            className="object-contain pointer-events-none"
-            priority
-          />
-
-          {/* HUD Labels - Positioned relative to the jet */}
-          {JET_LABELS.map((label) => (
-            <div
-              key={label.id}
-              className={cn(
-                "absolute transition-all duration-500",
-                isBackView ? "opacity-0 scale-50 pointer-events-none" : "opacity-100 scale-100"
-              )}
-              style={{
-                left: `${label.x}%`,
-                top: `${label.y}%`,
-                // Counter-rotate the label text so it stays flat to the screen
-                transform: `rotateY(${-rotation}deg) scaleX(${1/scaleX}) translate(-50%, -50%)`,
-              }}
-            >
-              {/* Leader Line Connection */}
-              <div className="w-0.5 h-12 bg-primary/30 absolute bottom-full left-1/2 -translate-x-1/2 mb-1" />
-              
-              {/* Badge UI */}
-              <div className="whitespace-nowrap bg-slate-900/90 border border-primary/50 text-white text-[9px] font-black uppercase tracking-wider px-3 py-1.5 rounded shadow-[0_0_20px_rgba(var(--primary),0.2)]">
-                <span className="text-primary mr-2 font-mono">▸</span>
-                {label.text}
-              </div>
-            </div>
-          ))}
-        </div>
-      </div>
+        {/* Tactical Grid Floor */}
+        <gridHelper args={[20, 20, 0x334155, 0x1e293b]} position={[0, -2, 0]} />
+      </Canvas>
 
       {/* Footer HUD Data */}
       <div className="absolute bottom-8 left-8 right-8 flex justify-between items-end z-20 pointer-events-none">
         <div className="space-y-3">
           <div className="flex gap-3 items-center">
             <div className="w-2 h-2 rounded-full bg-primary animate-pulse" />
-            <span className="text-[10px] text-slate-400 font-bold uppercase tracking-widest">Tracking Synchronized</span>
+            <span className="text-[10px] text-slate-400 font-bold uppercase tracking-widest">3D Mesh Synchronized</span>
           </div>
           <div className="font-mono text-[10px] text-slate-500 bg-slate-900/50 p-2 rounded border border-slate-800 backdrop-blur-sm">
-            ROT_Y_AXIS: {normalizedRotation.toFixed(2)}°<br/>
-            PERSPECTIVE_SQUISH: {scaleX.toFixed(3)}
+            GEOM_ID: F-16_BLOCK_50<br/>
+            COORD_SYS: WGS84_3D
           </div>
         </div>
         
         <div className="flex flex-col items-end gap-2">
-          <div className="text-[9px] text-slate-500 font-bold uppercase tracking-widest">Rotation Progress</div>
-          <div className="w-64 h-1.5 bg-slate-800 rounded-full overflow-hidden border border-slate-700">
-            <div 
-              className="h-full bg-primary transition-all duration-100 ease-out shadow-[0_0_10px_rgba(var(--primary),0.5)]" 
-              style={{ width: `${(normalizedRotation / 360) * 100}%` }}
-            />
-          </div>
+          <div className="text-[9px] text-slate-500 font-bold uppercase tracking-widest">Navigation Control</div>
+          <div className="text-[10px] text-primary/70 font-bold uppercase">Click and Drag to Explore</div>
         </div>
       </div>
 
-      {/* Scanning Grid Background */}
-      <div className="absolute inset-0 opacity-[0.03] pointer-events-none bg-[linear-gradient(to_right,#80808012_1px,transparent_1px),linear-gradient(to_bottom,#80808012_1px,transparent_1px)] bg-[size:40px_40px]" />
+      {/* Scanning Grid Overlay */}
+      <div className="absolute inset-0 opacity-[0.05] pointer-events-none bg-[linear-gradient(to_right,#80808012_1px,transparent_1px),linear-gradient(to_bottom,#80808012_1px,transparent_1px)] bg-[size:40px_40px]" />
     </div>
   );
 }
