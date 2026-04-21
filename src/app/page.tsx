@@ -1,3 +1,4 @@
+
 'use client';
 
 import React, { useState } from 'react';
@@ -36,24 +37,27 @@ export default function Page() {
   // --- Final Empty Interface ---
   if (view === 'final') {
     return (
-      <main className="min-h-screen bg-white flex flex-col items-center justify-start p-4 md:p-8">
-        <div className="w-full max-w-2xl space-y-8 animate-in fade-in duration-500">
-          <Button 
-            variant="ghost" 
-            className="gap-2 text-slate-500 hover:text-slate-900" 
-            onClick={() => setView('completed')}
-          >
-            <ChevronLeft className="w-4 h-4" /> Back
-          </Button>
-          <div className="h-[60vh] flex flex-col items-center justify-center border-2 border-dashed border-slate-100 rounded-3xl">
-            <p className="text-slate-300 font-medium">Empty Interface</p>
+      <main className="min-h-screen bg-slate-50 flex flex-col items-center justify-start p-4 md:p-8">
+        <div className="w-full max-w-4xl space-y-8 animate-in fade-in duration-700">
+          <div className="flex items-center justify-between">
+            <Button 
+              variant="ghost" 
+              className="gap-2 text-slate-500 hover:text-slate-900" 
+              onClick={() => setView('completed')}
+            >
+              <ChevronLeft className="w-4 h-4" /> Back
+            </Button>
+          </div>
+
+          <div className="h-[60vh] w-full border-2 border-dashed border-slate-200 rounded-3xl flex items-center justify-center text-slate-400">
+            <p className="text-lg font-medium">Empty Workspace</p>
           </div>
         </div>
       </main>
     );
   }
 
-  // --- Completed Interface (Success state) ---
+  // --- Completed Interface ---
   if (view === 'completed') {
     return (
       <main className="min-h-screen bg-slate-50 flex flex-col items-center justify-start p-4 md:p-8">
@@ -74,7 +78,7 @@ export default function Page() {
             </div>
             <div className="space-y-2">
               <h1 className="text-3xl font-bold text-slate-900">Next Steps</h1>
-              <p className="text-slate-500 text-lg">Your profile has been successfully captured. This interface is now ready for further content.</p>
+              <p className="text-slate-500 text-lg">Your profile has been successfully captured.</p>
             </div>
             <Button size="lg" onClick={() => setView('final')} className="gap-2 px-10 h-12 shadow-lg shadow-primary/20">
               Continue <ArrowRight className="w-4 h-4" />
@@ -114,7 +118,7 @@ export default function Page() {
                   <Label htmlFor="company" className="text-sm font-semibold text-slate-700">Which company are you with now?</Label>
                   <Input 
                     id="company" 
-                    placeholder="e.g. Google, Microsoft, or your startup" 
+                    placeholder="e.g. Google, Microsoft" 
                     className="h-12 border-slate-200 focus:ring-primary"
                     value={formData.company}
                     disabled={formData.isSearching}
@@ -136,9 +140,6 @@ export default function Page() {
                       <Search className="w-3.5 h-3.5 text-slate-400" />
                       Still searching for a job?
                     </label>
-                    <p className="text-xs text-slate-500">
-                      Check this if you are currently in between roles or seeking new opportunities.
-                    </p>
                   </div>
                 </div>
 
@@ -239,7 +240,6 @@ export default function Page() {
   return (
     <main className="min-h-screen bg-slate-950 flex flex-col items-center justify-center p-6 space-y-12">
       <div className="w-full max-w-4xl grid md:grid-cols-2 gap-6 animate-in slide-in-from-bottom-8 duration-1000">
-        {/* Graduated Bar */}
         <button 
           onClick={() => setView('graduated')}
           className="group relative flex items-center gap-6 p-8 bg-slate-900 border border-slate-800 rounded-2xl text-left hover:bg-slate-800/80 transition-all hover:scale-[1.02] hover:border-primary/50 shadow-2xl"
@@ -249,12 +249,11 @@ export default function Page() {
           </div>
           <div className="flex-grow">
             <h2 className="text-2xl font-bold text-white mb-1">Graduated</h2>
-            <p className="text-slate-400 text-sm">Post-degree pathways and career options.</p>
+            <p className="text-slate-400 text-sm">Professional profile and career setup.</p>
           </div>
           <ArrowRight className="w-6 h-6 text-slate-600 group-hover:text-primary transition-colors" />
         </button>
 
-        {/* Undergraduated Bar */}
         <button 
           onClick={() => setView('undergrad')}
           className="group relative flex items-center gap-6 p-8 bg-slate-900 border border-slate-800 rounded-2xl text-left hover:bg-slate-800/80 transition-all hover:scale-[1.02] hover:border-accent/50 shadow-2xl"
@@ -264,7 +263,7 @@ export default function Page() {
           </div>
           <div className="flex-grow">
             <h2 className="text-2xl font-bold text-white mb-1">Undergraduated</h2>
-            <p className="text-slate-400 text-sm">Student programs and active opportunities.</p>
+            <p className="text-slate-400 text-sm">Academic profile and student setup.</p>
           </div>
           <ArrowRight className="w-6 h-6 text-slate-600 group-hover:text-accent transition-colors" />
         </button>
