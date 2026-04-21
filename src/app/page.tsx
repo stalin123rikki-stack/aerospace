@@ -1,4 +1,3 @@
-
 'use client';
 
 import React, { useState } from 'react';
@@ -53,16 +52,21 @@ export default function Page() {
             </Button>
           </div>
 
-          <div className="relative h-[70vh] w-full rounded-3xl overflow-hidden border border-slate-800 shadow-2xl">
-            {jetImage && (
+          <div className="relative h-[70vh] w-full rounded-3xl overflow-hidden border border-slate-800 shadow-2xl bg-slate-900">
+            {jetImage ? (
               <Image 
                 src={jetImage.imageUrl}
                 alt="F-16 Fighter Jet"
                 fill
                 className="object-cover"
                 priority
+                unoptimized
                 data-ai-hint="F-16 fighter"
               />
+            ) : (
+              <div className="flex items-center justify-center h-full text-slate-500">
+                Image configuration missing
+              </div>
             )}
             <div className="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-transparent flex items-end p-8 md:p-12">
               <div className="space-y-2">
