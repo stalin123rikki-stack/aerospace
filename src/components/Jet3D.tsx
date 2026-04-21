@@ -13,14 +13,14 @@ interface Label {
 }
 
 const JET_LABELS: Label[] = [
-  { id: 'cockpit', text: 'Cockpit', x: 38, y: 55 },
-  { id: 'intake', text: 'Air Intake', x: 52, y: 68 },
-  { id: 'wing', text: 'Wing', x: 65, y: 58 },
-  { id: 'tail', text: 'Tail Fin', x: 75, y: 25 },
-  { id: 'nozzle', text: 'Engine Exhaust', x: 88, y: 38 },
-  { id: 'fuselage', text: 'Fuselage', x: 50, y: 48 },
-  { id: 'gear', text: 'Landing Gear Bay', x: 55, y: 75 },
-  { id: 'pylons', text: 'Hardpoints', x: 75, y: 70 },
+  { id: 'cockpit', text: 'Cockpit', x: 42, y: 35 },
+  { id: 'intake', text: 'Air Intake', x: 45, y: 55 },
+  { id: 'wing', text: 'Wing', x: 65, y: 45 },
+  { id: 'tail', text: 'Tail Fin', x: 82, y: 15 },
+  { id: 'nozzle', text: 'Engine Exhaust', x: 92, y: 38 },
+  { id: 'fuselage', text: 'Fuselage', x: 55, y: 38 },
+  { id: 'gear', text: 'Landing Gear Bay', x: 48, y: 65 },
+  { id: 'pylons', text: 'Hardpoints', x: 70, y: 60 },
 ];
 
 export function Jet3D() {
@@ -115,7 +115,7 @@ export function Jet3D() {
           }}
         >
           <Image
-            src="https://upload.wikimedia.org/wikipedia/commons/c/c9/F-16_Fighting_Falcon_over_Iraq.jpg"
+            src="https://media.defense.gov/2003/Feb/10/2000030393/-1/-1/0/010205-F-1631A-001.JPG"
             alt="F-16 Fighting Falcon"
             fill
             unoptimized
