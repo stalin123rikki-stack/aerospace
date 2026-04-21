@@ -21,69 +21,68 @@ function F16Model() {
 
   return (
     <group ref={group}>
-      {/* Fuselage - Main Body (Slightly tapered for area ruling) */}
+      {/* Fuselage - Main Body (High-visibility tactical grey) */}
       <mesh position={[0.5, 0, 0]} rotation={[0, 0, Math.PI / 2]}>
         <cylinderGeometry args={[0.35, 0.4, 3, 32]} />
-        <meshStandardMaterial color="#94a3b8" metalness={0.8} roughness={0.2} />
+        <meshStandardMaterial color="#cbd5e1" metalness={0.7} roughness={0.1} />
       </mesh>
 
-      {/* Nose Section - Refined for realistic radome look */}
+      {/* Nose Section - Integrated Radome (Smoother transition, no sharp cone) */}
       <group position={[-1, 0, 0]}>
-        {/* Radar Dome (The "Normal" Nose) - Lighter color like real F-16s */}
-        <mesh position={[-1.2, 0, 0]} rotation={[0, 0, -Math.PI / 2]}>
-          <coneGeometry args={[0.15, 1.2, 32]} />
-          <meshStandardMaterial color="#cbd5e1" metalness={0.4} roughness={0.6} />
+        {/* Rounded Radome Tip */}
+        <mesh position={[-0.9, 0, 0]} scale={[2.8, 1, 1]}>
+          <sphereGeometry args={[0.16, 32, 32]} />
+          <meshStandardMaterial color="#94a3b8" metalness={0.2} roughness={0.8} />
         </mesh>
-        {/* Transition from nose to fuselage */}
+        {/* Smooth transition to body */}
         <mesh position={[-0.3, 0, 0]} rotation={[0, 0, -Math.PI / 2]}>
-          <cylinderGeometry args={[0.35, 0.15, 0.8, 32]} />
-          <meshStandardMaterial color="#94a3b8" metalness={0.8} />
+          <cylinderGeometry args={[0.35, 0.16, 1.2, 32]} />
+          <meshStandardMaterial color="#cbd5e1" metalness={0.7} />
         </mesh>
       </group>
 
-      {/* Cockpit Canopy - Refined positioning */}
+      {/* Cockpit Canopy - Brighter emission for visibility */}
       <mesh position={[-0.8, 0.28, 0]} scale={[1.4, 0.55, 0.65]}>
         <sphereGeometry args={[0.4, 32, 32]} />
-        <meshStandardMaterial color="#0ea5e9" transparent opacity={0.6} metalness={1} roughness={0} />
+        <meshStandardMaterial color="#0284c7" transparent opacity={0.7} metalness={1} roughness={0} />
       </mesh>
 
-      {/* Wings - Realistic Delta-Clipped Shape */}
+      {/* Wings - Realistic Shape */}
       <mesh position={[0.8, -0.05, 0]} scale={[1.8, 0.04, 4.2]}>
         <boxGeometry args={[1, 1, 1]} />
-        <meshStandardMaterial color="#94a3b8" metalness={0.9} roughness={0.1} />
+        <meshStandardMaterial color="#cbd5e1" metalness={0.8} roughness={0.1} />
       </mesh>
 
       {/* Horizontal Stabilizers */}
       <mesh position={[2.2, -0.05, 0]} scale={[0.9, 0.02, 2.2]}>
         <boxGeometry args={[1, 1, 1]} />
-        <meshStandardMaterial color="#94a3b8" metalness={0.9} />
+        <meshStandardMaterial color="#cbd5e1" metalness={0.8} />
       </mesh>
 
-      {/* Vertical Stabilizer - Slanted like real F-16 */}
+      {/* Vertical Stabilizer */}
       <mesh position={[2.1, 0.6, 0]} rotation={[0.3, 0, 0]} scale={[0.8, 1.3, 0.04]}>
         <boxGeometry args={[1, 1, 1]} />
-        <meshStandardMaterial color="#94a3b8" metalness={0.9} />
+        <meshStandardMaterial color="#cbd5e1" metalness={0.8} />
       </mesh>
 
       {/* Engine Exhaust Nozzle */}
       <mesh position={[2.4, 0, 0]} rotation={[0, 0, Math.PI / 2]}>
         <cylinderGeometry args={[0.38, 0.32, 0.6, 32]} />
-        <meshStandardMaterial color="#334155" metalness={1} roughness={0.4} />
+        <meshStandardMaterial color="#1e293b" metalness={1} roughness={0.5} />
       </mesh>
 
-      {/* Air Intake - Signature F-16 smile shape underneath */}
+      {/* Air Intake */}
       <mesh position={[-0.2, -0.35, 0]} rotation={[0, 0, Math.PI / 2]}>
         <boxGeometry args={[0.15, 0.8, 0.45]} />
-        <meshStandardMaterial color="#1e293b" />
+        <meshStandardMaterial color="#0f172a" />
       </mesh>
 
-      {/* HUD Labels - Small and Tactical */}
-      <Label position={[-1.8, 0.2, 0]} text="RADAR" />
-      <Label position={[-0.8, 0.6, 0]} text="HUD" />
-      <Label position={[-0.2, -0.6, 0]} text="INTAKE" />
-      <Label position={[0.8, 0.1, 1.8]} text="WING" />
-      <Label position={[2.1, 1.3, 0]} text="TAIL" />
-      <Label position={[2.6, 0, 0]} text="ENGINE" />
+      {/* Small HUD Labels */}
+      <Label position={[-1.8, 0.2, 0]} text="RADOME" />
+      <Label position={[-0.8, 0.6, 0]} text="CANOPY" />
+      <Label position={[0.8, 0.1, 1.8]} text="AIRFOIL" />
+      <Label position={[2.1, 1.3, 0]} text="STABILIZER" />
+      <Label position={[2.6, 0, 0]} text="THRUST" />
     </group>
   );
 }
@@ -92,8 +91,8 @@ function Label({ position, text }: { position: [number, number, number]; text: s
   return (
     <Html position={position} center distanceFactor={10}>
       <div className="flex flex-col items-center pointer-events-none">
-        <div className="w-[1px] h-2 bg-primary/60 mb-0.5" />
-        <div className="whitespace-nowrap bg-slate-900/90 border border-primary/30 text-white text-[6px] font-bold uppercase tracking-widest px-1 py-0.5 rounded shadow-lg backdrop-blur-md">
+        <div className="w-[1px] h-1.5 bg-primary/80 mb-0.5" />
+        <div className="whitespace-nowrap bg-slate-950/95 border border-primary/40 text-white text-[5px] font-bold uppercase tracking-[0.15em] px-1 py-0.5 rounded-sm shadow-xl">
           {text}
         </div>
       </div>
@@ -107,10 +106,10 @@ export function Jet3D() {
       {/* HUD Header */}
       <div className="absolute top-6 left-6 z-20 space-y-1 pointer-events-none">
         <h3 className="text-white font-black text-xl tracking-tighter uppercase italic bg-primary/10 px-2 py-0.5 rounded-sm border-l-2 border-primary inline-block">
-          F-16 VISUALIZER
+          F-16 PRECISION RENDER
         </h3>
         <p className="text-slate-500 text-[8px] font-bold uppercase tracking-[0.2em] pl-1">
-          Tactical Reconnaissance Unit
+          High-Fidelity Tactical Unit
         </p>
       </div>
 
@@ -122,24 +121,24 @@ export function Jet3D() {
           minDistance={4} 
           maxDistance={15}
           autoRotate
-          autoRotateSpeed={0.8}
+          autoRotateSpeed={0.6}
         />
         
-        {/* Bright tactical lighting for clear visibility */}
-        <ambientLight intensity={1} />
-        <directionalLight position={[10, 10, 10]} intensity={2.5} castShadow />
-        <pointLight position={[-10, -5, -10]} intensity={1.5} color="#38bdf8" />
-        <spotLight position={[0, 10, 0]} angle={0.4} penumbra={1} intensity={2} />
+        {/* Intense lighting for clear visibility */}
+        <ambientLight intensity={1.5} />
+        <directionalLight position={[15, 15, 15]} intensity={3} castShadow />
+        <pointLight position={[-10, 5, 10]} intensity={2.5} color="#ffffff" />
+        <spotLight position={[0, 15, 0]} angle={0.5} penumbra={1} intensity={3} />
         
         <Suspense fallback={null}>
-          <Float speed={2} rotationIntensity={0.3} floatIntensity={0.4}>
+          <Float speed={1.5} rotationIntensity={0.2} floatIntensity={0.3}>
             <F16Model />
           </Float>
-          <Environment preset="city" />
+          <Environment preset="night" />
         </Suspense>
 
         {/* Tactical Grid Floor */}
-        <gridHelper args={[20, 40, 0x1e293b, 0x0f172a]} position={[0, -2, 0]} />
+        <gridHelper args={[20, 50, 0x1e293b, 0x0f172a]} position={[0, -2, 0]} />
       </Canvas>
 
       {/* Footer HUD Data */}
@@ -147,20 +146,20 @@ export function Jet3D() {
         <div className="space-y-2">
           <div className="flex gap-2 items-center">
             <div className="w-1.5 h-1.5 rounded-full bg-primary animate-pulse" />
-            <span className="text-[8px] text-slate-400 font-bold uppercase tracking-widest">Active Tracking</span>
+            <span className="text-[8px] text-slate-400 font-bold uppercase tracking-widest">Visual Authentication Active</span>
           </div>
-          <div className="font-mono text-[8px] text-slate-500 bg-slate-900/40 p-1.5 rounded border border-slate-800 backdrop-blur-sm">
-            GEOM_REF: F-16_BLOCK_50
+          <div className="font-mono text-[8px] text-slate-500 bg-slate-900/60 p-1.5 rounded border border-slate-800 backdrop-blur-sm">
+            MODEL_ID: F-16_FALCON_V2
           </div>
         </div>
         
         <div className="flex flex-col items-end gap-1">
-          <div className="text-[8px] text-primary/60 font-bold uppercase">Manual Control Enabled</div>
+          <div className="text-[8px] text-primary/80 font-bold uppercase">Manual Intercept Enabled</div>
         </div>
       </div>
 
       {/* Scanning Grid Overlay */}
-      <div className="absolute inset-0 opacity-[0.05] pointer-events-none bg-[linear-gradient(to_right,#80808012_1px,transparent_1px),linear-gradient(to_bottom,#80808012_1px,transparent_1px)] bg-[size:30px_30px]" />
+      <div className="absolute inset-0 opacity-[0.03] pointer-events-none bg-[linear-gradient(to_right,#80808012_1px,transparent_1px),linear-gradient(to_bottom,#80808012_1px,transparent_1px)] bg-[size:25px_25px]" />
     </div>
   );
 }
