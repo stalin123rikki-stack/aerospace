@@ -10,7 +10,6 @@ import {
   Building2,
   Search,
   CheckCircle2,
-  Plane,
   ShieldAlert
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
@@ -19,10 +18,9 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Checkbox } from '@/components/ui/checkbox';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
-import { Jet3D } from '@/components/Jet3D';
 
 export default function Page() {
-  const [view, setView] = useState<'select' | 'undergrad' | 'graduated' | 'completed' | 'final'>('select');
+  const [view, setView] = useState<'select' | 'undergrad' | 'graduated' | 'completed'>('select');
   const [formData, setFormData] = useState({
     course: '',
     duration: '',
@@ -42,68 +40,6 @@ export default function Page() {
 
   const isGradValid = formData.isSearching || formData.company.trim() !== '';
 
-  // --- Final Interface with 3D Jet ---
-  if (view === 'final') {
-    return (
-      <main className="min-h-screen bg-slate-950 flex flex-col items-center justify-start p-4 md:p-8">
-        <div className="w-full max-w-5xl space-y-8 animate-in fade-in duration-700">
-          <div className="flex items-center justify-between">
-            <Button 
-              variant="ghost" 
-              className="gap-2 text-slate-400 hover:text-white hover:bg-slate-800" 
-              onClick={() => setView('completed')}
-            >
-              <ChevronLeft className="w-4 h-4" /> Back
-            </Button>
-            <div className="flex items-center gap-2">
-              <ShieldAlert className="w-5 h-5 text-primary" />
-              <span className="text-white font-black uppercase italic tracking-tighter text-sm">Aerostrike System</span>
-            </div>
-          </div>
-
-          <div className="grid lg:grid-cols-3 gap-8 items-start">
-            <div className="lg:col-span-2 aspect-video lg:aspect-square relative overflow-hidden rounded-3xl border border-slate-800 shadow-2xl bg-slate-900">
-              <Jet3D />
-            </div>
-            
-            <div className="space-y-6 pt-4">
-              <div className="space-y-2">
-                <h2 className="text-4xl font-black text-white tracking-tighter uppercase italic">
-                  Mission Ready
-                </h2>
-                <div className="h-1 w-20 bg-primary rounded-full" />
-                <p className="text-slate-400 text-lg leading-relaxed">
-                  Precision, power, and performance. Your profile has been analyzed and synchronized for deployment.
-                </p>
-              </div>
-
-              <div className="p-6 rounded-2xl bg-slate-900 border border-slate-800 space-y-4">
-                <div className="flex items-center gap-3 text-slate-300">
-                  <div className="w-8 h-8 rounded-lg bg-primary/10 flex items-center justify-center text-primary">
-                    <CheckCircle2 className="w-5 h-5" />
-                  </div>
-                  <span className="font-semibold">Profile Authenticated</span>
-                </div>
-                <div className="flex items-center gap-3 text-slate-300">
-                  <div className="w-8 h-8 rounded-lg bg-primary/10 flex items-center justify-center text-primary">
-                    <CheckCircle2 className="w-5 h-5" />
-                  </div>
-                  <span className="font-semibold">Career Pathway Locked</span>
-                </div>
-                <div className="flex items-center gap-3 text-slate-300">
-                  <div className="w-8 h-8 rounded-lg bg-primary/10 flex items-center justify-center text-primary">
-                    <Plane className="w-5 h-5" />
-                  </div>
-                  <span className="font-semibold">Target Identified</span>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </main>
-    );
-  }
-
   // --- Completed Interface ---
   if (view === 'completed') {
     return (
@@ -114,7 +50,7 @@ export default function Page() {
             className="gap-2 text-slate-500 hover:text-slate-900" 
             onClick={() => setView('select')}
           >
-            <ChevronLeft className="w-4 h-4" /> Back
+            <ChevronLeft className="w-4 h-4" /> Back to Home
           </Button>
 
           <div className="flex flex-col items-center justify-center pt-20 text-center space-y-8">
@@ -124,12 +60,9 @@ export default function Page() {
               </div>
             </div>
             <div className="space-y-2">
-              <h1 className="text-3xl font-bold text-slate-900">Next Steps</h1>
-              <p className="text-slate-500 text-lg">Your profile has been successfully captured.</p>
+              <h1 className="text-3xl font-bold text-slate-900">Profile Captured</h1>
+              <p className="text-slate-500 text-lg">Your technical data has been successfully synchronized with the Aerostrike System.</p>
             </div>
-            <Button size="lg" onClick={() => setView('final')} className="gap-2 px-10 h-12 shadow-lg shadow-primary/20">
-              Continue <ArrowRight className="w-4 h-4" />
-            </Button>
           </div>
         </div>
       </main>
