@@ -47,8 +47,6 @@ export default function Page() {
 
   const isGradValid = formData.isSearching || formData.company.trim() !== '';
 
-  const f16Image = PlaceHolderImages.find(img => img.id === 'jet-f16');
-
   // --- Mission Ready Interface ---
   if (view === 'completed') {
     return (
@@ -84,19 +82,6 @@ export default function Page() {
             
             <div className="space-y-6">
               <Card className="bg-slate-900/50 border-slate-800 text-white overflow-hidden">
-                <div className="relative h-64 w-full bg-slate-800">
-                  {f16Image && (
-                    <Image 
-                      src={f16Image.imageUrl} 
-                      alt={f16Image.description}
-                      fill
-                      className="object-cover"
-                      priority
-                      data-ai-hint={f16Image.imageHint}
-                    />
-                  )}
-                  <div className="absolute inset-0 bg-gradient-to-t from-slate-900/80 via-transparent to-transparent" />
-                </div>
                 <CardHeader className="pb-2">
                   <div className="flex items-center gap-2 text-primary mb-1">
                     <Info className="w-4 h-4" />
@@ -146,9 +131,12 @@ export default function Page() {
             </div>
           </div>
 
-          <div className="flex justify-center pt-8 border-t border-slate-900">
+          <div className="flex flex-col items-center gap-3 pt-8 border-t border-slate-900">
             <p className="text-slate-600 text-[10px] font-mono uppercase tracking-[0.4em]">
               End of briefing // Aerostrike Systems Protocol
+            </p>
+            <p className="text-primary font-bold text-[11px] uppercase tracking-[0.5em] bg-primary/10 px-4 py-1.5 rounded-full border border-primary/20 animate-pulse">
+              Built by Rikish Stalin
             </p>
           </div>
         </div>
