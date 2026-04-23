@@ -10,7 +10,10 @@ import {
   Building2,
   Search,
   CheckCircle2,
-  ShieldAlert
+  ShieldAlert,
+  Zap,
+  Target,
+  Trophy
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from '@/components/ui/card';
@@ -18,6 +21,7 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Checkbox } from '@/components/ui/checkbox';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
+import { Jet3D } from '@/components/Jet3D';
 
 export default function Page() {
   const [view, setView] = useState<'select' | 'undergrad' | 'graduated' | 'completed'>('select');
@@ -40,28 +44,65 @@ export default function Page() {
 
   const isGradValid = formData.isSearching || formData.company.trim() !== '';
 
-  // --- Completed Interface ---
+  // --- Mission Ready Interface (Restored) ---
   if (view === 'completed') {
     return (
-      <main className="min-h-screen bg-slate-50 flex flex-col items-center justify-start p-4 md:p-8">
-        <div className="w-full max-w-2xl space-y-8 animate-in fade-in slide-in-from-bottom-4 duration-500">
-          <Button 
-            variant="ghost" 
-            className="gap-2 text-slate-500 hover:text-slate-900" 
-            onClick={() => setView('select')}
-          >
-            <ChevronLeft className="w-4 h-4" /> Back to Home
-          </Button>
+      <main className="min-h-screen bg-slate-950 flex flex-col items-center justify-start p-4 md:p-8">
+        <div className="w-full max-w-6xl space-y-8 animate-in fade-in slide-in-from-bottom-4 duration-1000">
+          <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-6">
+            <div className="space-y-2">
+              <div className="flex items-center gap-2 text-primary font-bold tracking-tighter uppercase italic">
+                <Trophy className="w-5 h-5" />
+                <span>Mission Ready</span>
+              </div>
+              <h1 className="text-4xl font-black text-white uppercase italic tracking-tighter">
+                Tactical <span className="text-primary">Clearance</span> Granted
+              </h1>
+              <p className="text-slate-400 text-sm max-w-md">
+                Your profile is synchronized. Explore the technical specifications of your primary mission asset.
+              </p>
+            </div>
+            
+            <Button 
+              variant="outline" 
+              className="border-slate-800 text-slate-400 hover:text-white hover:bg-slate-900 gap-2"
+              onClick={() => setView('select')}
+            >
+              <ChevronLeft className="w-4 h-4" /> Reset Authorization
+            </Button>
+          </div>
 
-          <div className="flex flex-col items-center justify-center pt-20 text-center space-y-8">
-            <div className="flex justify-center">
-              <div className="w-20 h-20 rounded-full bg-primary/10 flex items-center justify-center text-primary">
-                <CheckCircle2 className="w-10 h-10" />
+          <div className="grid grid-cols-1 gap-8">
+            <Jet3D />
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 pt-8 border-t border-slate-900">
+            <div className="p-4 bg-slate-900/50 rounded-xl border border-slate-800 flex items-center gap-4">
+              <div className="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center text-primary">
+                <ShieldAlert className="w-5 h-5" />
+              </div>
+              <div>
+                <p className="text-[10px] text-slate-500 uppercase font-bold tracking-widest">Security Level</p>
+                <p className="text-white font-bold text-sm">Classified / S-1</p>
               </div>
             </div>
-            <div className="space-y-2">
-              <h1 className="text-3xl font-bold text-slate-900">Profile Captured</h1>
-              <p className="text-slate-500 text-lg">Your technical data has been successfully synchronized with the Aerostrike System.</p>
+            <div className="p-4 bg-slate-900/50 rounded-xl border border-slate-800 flex items-center gap-4">
+              <div className="w-10 h-10 rounded-lg bg-accent/10 flex items-center justify-center text-accent">
+                <Zap className="w-5 h-5" />
+              </div>
+              <div>
+                <p className="text-[10px] text-slate-500 uppercase font-bold tracking-widest">Asset Status</p>
+                <p className="text-white font-bold text-sm">Combat Ready</p>
+              </div>
+            </div>
+            <div className="p-4 bg-slate-900/50 rounded-xl border border-slate-800 flex items-center gap-4">
+              <div className="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center text-primary">
+                <Target className="w-5 h-5" />
+              </div>
+              <div>
+                <p className="text-[10px] text-slate-500 uppercase font-bold tracking-widest">Profile Lock</p>
+                <p className="text-white font-bold text-sm">Biometric Sync-OK</p>
+              </div>
             </div>
           </div>
         </div>
