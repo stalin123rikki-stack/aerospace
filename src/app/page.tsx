@@ -97,10 +97,6 @@ export default function Page() {
                   <span className="font-semibold">Target Identified</span>
                 </div>
               </div>
-
-              <Button size="lg" className="w-full h-14 text-lg font-bold uppercase tracking-wider shadow-2xl shadow-primary/20">
-                Launch Dashboard
-              </Button>
             </div>
           </div>
         </div>
