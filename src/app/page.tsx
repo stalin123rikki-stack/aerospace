@@ -13,7 +13,9 @@ import {
   ShieldAlert,
   Zap,
   Target,
-  Trophy
+  Trophy,
+  Plane,
+  Info
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from '@/components/ui/card';
@@ -22,6 +24,8 @@ import { Label } from '@/components/ui/label';
 import { Checkbox } from '@/components/ui/checkbox';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Jet3D } from '@/components/Jet3D';
+import Image from 'next/image';
+import { PlaceHolderImages } from '@/lib/placeholder-images';
 
 export default function Page() {
   const [view, setView] = useState<'select' | 'undergrad' | 'graduated' | 'completed'>('select');
@@ -44,7 +48,9 @@ export default function Page() {
 
   const isGradValid = formData.isSearching || formData.company.trim() !== '';
 
-  // --- Mission Ready Interface (Restored) ---
+  const f16Image = PlaceHolderImages.find(img => img.id === 'jet-f16');
+
+  // --- Mission Ready Interface ---
   if (view === 'completed') {
     return (
       <main className="min-h-screen bg-slate-950 flex flex-col items-center justify-start p-4 md:p-8">
@@ -52,14 +58,14 @@ export default function Page() {
           <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-6">
             <div className="space-y-2">
               <div className="flex items-center gap-2 text-primary font-bold tracking-tighter uppercase italic">
-                <Trophy className="w-5 h-5" />
-                <span>Mission Ready</span>
+                <Plane className="w-5 h-5" />
+                <span>Asset Briefing</span>
               </div>
               <h1 className="text-4xl font-black text-white uppercase italic tracking-tighter">
-                Tactical <span className="text-primary">Clearance</span> Granted
+                F-16 <span className="text-primary">Fighting Falcon</span>
               </h1>
               <p className="text-slate-400 text-sm max-w-md">
-                Your profile is synchronized. Explore the technical specifications of your primary mission asset.
+                Technical specifications and operational overview of the multi-role fighter.
               </p>
             </div>
             
@@ -72,38 +78,78 @@ export default function Page() {
             </Button>
           </div>
 
-          <div className="grid grid-cols-1 gap-8">
-            <Jet3D />
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+            <div className="lg:col-span-2">
+              <Jet3D />
+            </div>
+            
+            <div className="space-y-6">
+              <Card className="bg-slate-900/50 border-slate-800 text-white overflow-hidden">
+                <div className="relative h-48 w-full">
+                  {f16Image && (
+                    <Image 
+                      src={f16Image.imageUrl} 
+                      alt={f16Image.description}
+                      fill
+                      className="object-cover opacity-80"
+                      data-ai-hint={f16Image.imageHint}
+                    />
+                  )}
+                  <div className="absolute inset-0 bg-gradient-to-t from-slate-900 via-transparent to-transparent" />
+                </div>
+                <CardHeader className="pb-2">
+                  <div className="flex items-center gap-2 text-primary mb-1">
+                    <Info className="w-4 h-4" />
+                    <span className="text-[10px] font-bold uppercase tracking-[0.2em]">General Information</span>
+                  </div>
+                  <CardTitle className="text-xl font-bold italic uppercase">Lockheed Martin F-16V</CardTitle>
+                </CardHeader>
+                <CardContent className="space-y-4">
+                  <p className="text-xs text-slate-400 leading-relaxed">
+                    The F-16 Fighting Falcon is a compact, multi-role fighter aircraft. It is highly maneuverable and has proven itself in air-to-air combat and air-to-surface attack. It provides a relatively low-cost, high-performance weapon system for the United States and allied nations.
+                  </p>
+                  
+                  <div className="grid grid-cols-2 gap-4 pt-4 border-t border-slate-800">
+                    <div>
+                      <p className="text-[9px] text-slate-500 uppercase font-bold tracking-widest">Max Speed</p>
+                      <p className="text-sm font-bold">Mach 2.0+ (1,500 mph)</p>
+                    </div>
+                    <div>
+                      <p className="text-[9px] text-slate-500 uppercase font-bold tracking-widest">G-Limit</p>
+                      <p className="text-sm font-bold">+9.0 G</p>
+                    </div>
+                    <div>
+                      <p className="text-[9px] text-slate-500 uppercase font-bold tracking-widest">Service Ceiling</p>
+                      <p className="text-sm font-bold">50,000+ ft</p>
+                    </div>
+                    <div>
+                      <p className="text-[9px] text-slate-500 uppercase font-bold tracking-widest">Range</p>
+                      <p className="text-sm font-bold">2,000+ nm</p>
+                    </div>
+                  </div>
+                </CardContent>
+              </Card>
+
+              <div className="p-4 bg-primary/5 rounded-xl border border-primary/10">
+                <h4 className="text-xs font-bold text-primary uppercase tracking-widest mb-2 flex items-center gap-2">
+                  <Zap className="w-3 h-3" /> Mission Roles
+                </h4>
+                <ul className="grid grid-cols-1 gap-1.5">
+                  {['Air Superiority', 'Tactical Reconnaissance', 'Precision Strike', 'SEAD Operations'].map((role, i) => (
+                    <li key={i} className="flex items-center gap-2 text-[11px] text-slate-300">
+                      <CheckCircle2 className="w-3 h-3 text-primary/50" />
+                      {role}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 pt-8 border-t border-slate-900">
-            <div className="p-4 bg-slate-900/50 rounded-xl border border-slate-800 flex items-center gap-4">
-              <div className="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center text-primary">
-                <ShieldAlert className="w-5 h-5" />
-              </div>
-              <div>
-                <p className="text-[10px] text-slate-500 uppercase font-bold tracking-widest">Security Level</p>
-                <p className="text-white font-bold text-sm">Classified / S-1</p>
-              </div>
-            </div>
-            <div className="p-4 bg-slate-900/50 rounded-xl border border-slate-800 flex items-center gap-4">
-              <div className="w-10 h-10 rounded-lg bg-accent/10 flex items-center justify-center text-accent">
-                <Zap className="w-5 h-5" />
-              </div>
-              <div>
-                <p className="text-[10px] text-slate-500 uppercase font-bold tracking-widest">Asset Status</p>
-                <p className="text-white font-bold text-sm">Combat Ready</p>
-              </div>
-            </div>
-            <div className="p-4 bg-slate-900/50 rounded-xl border border-slate-800 flex items-center gap-4">
-              <div className="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center text-primary">
-                <Target className="w-5 h-5" />
-              </div>
-              <div>
-                <p className="text-[10px] text-slate-500 uppercase font-bold tracking-widest">Profile Lock</p>
-                <p className="text-white font-bold text-sm">Biometric Sync-OK</p>
-              </div>
-            </div>
+          <div className="flex justify-center pt-8 border-t border-slate-900">
+            <p className="text-slate-600 text-[10px] font-mono uppercase tracking-[0.4em]">
+              End of briefing // Aerostrike Systems Protocol
+            </p>
           </div>
         </div>
       </main>
