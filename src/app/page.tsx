@@ -13,7 +13,6 @@ import {
   ShieldAlert,
   Zap,
   Target,
-  Trophy,
   Plane,
   Info
 } from 'lucide-react';
@@ -62,7 +61,7 @@ export default function Page() {
                 <span>Asset Briefing</span>
               </div>
               <h1 className="text-4xl font-black text-white uppercase italic tracking-tighter">
-                F-16 <span className="text-primary">Fighting Falcon</span>
+                Aerostrike <span className="text-primary">System</span>
               </h1>
               <p className="text-slate-400 text-sm max-w-md">
                 Technical specifications and operational overview of the multi-role fighter.
@@ -85,17 +84,18 @@ export default function Page() {
             
             <div className="space-y-6">
               <Card className="bg-slate-900/50 border-slate-800 text-white overflow-hidden">
-                <div className="relative h-48 w-full">
+                <div className="relative h-64 w-full bg-slate-800">
                   {f16Image && (
                     <Image 
                       src={f16Image.imageUrl} 
                       alt={f16Image.description}
                       fill
-                      className="object-cover opacity-80"
+                      className="object-cover"
+                      priority
                       data-ai-hint={f16Image.imageHint}
                     />
                   )}
-                  <div className="absolute inset-0 bg-gradient-to-t from-slate-900 via-transparent to-transparent" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-slate-900/80 via-transparent to-transparent" />
                 </div>
                 <CardHeader className="pb-2">
                   <div className="flex items-center gap-2 text-primary mb-1">
